@@ -253,6 +253,24 @@ SVG 内で CSS メディアクエリを使用することで、システムの�
 
 ダークモードファビコンの切り替えは Firefox を含むすべての最新ブラウザで動作し、サイトのテーマにマッチしたシームレスな体験を提供します。
 
+#### カスタムファビコンファイル
+
+PNG、ICO、WebP など別の形式のファビコンや、別の名前のファイルを使用するには、`params.favicon` にそのパスを設定します：
+
+```yaml {filename="hugo.yaml"}
+params:
+  favicon:
+    path: images/favicon.png
+    # オプション：システムがダークモードの場合に使用
+    dark: images/favicon-dark.png
+```
+
+パスは `static` フォルダからの相対パス（先頭のスラッシュなし）、または完全な URL で指定します。アイコンリンクの `type` 属性はファイル拡張子（`avif`、`gif`、`ico`、`jpg`、`jpeg`、`png`、`svg`、`webp`）から推測されます。
+`dark` が `path` と異なる形式の場合、`type` 属性は省略されます。
+
+`path` を設定すると、Hextra はテーマの `favicon.ico`、`favicon.svg`、`favicon-16x16.png`、`favicon-32x32.png`、`favicon-dark.svg` の代わりに、このファイルとその `dark` バリアントのみをファビコンとしてリンクします。
+`apple-touch-icon.png` と `site.webmanifest` は引き続きリンクされるため、上記のように `static` フォルダで上書きしてください。
+
 #### 追加フォーマット
 
 `favicon.ico` は一般的に古いブラウザ向けですが、最新のブラウザはスケーラビリティとファイルサイズの小ささが好まれる SVG ファビコンをサポートしています。
