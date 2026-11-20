@@ -12,6 +12,12 @@
     {{/* The dark variant only swaps href, so drop the type hint when the two formats differ. */}}
     {{- $result = dict "path" $result.path "dark" (. | relURL) "type" (cond (eq $type $darkType) $type "") -}}
   {{- end -}}
+{{- else if reflect.IsMap $favicon -}}
+  {{- with $favicon.dark -}}
+    {{- warnf "params.favicon.dark is ignored because params.favicon.path is not set" -}}
+  {{- end -}}
+{{- else if $favicon -}}
+  {{- warnf "params.favicon is ignored because it is not a map; set the file as params.favicon.path" -}}
 {{- end -}}
 
 {{- return $result -}}

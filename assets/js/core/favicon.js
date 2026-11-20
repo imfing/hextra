@@ -1,11 +1,10 @@
-// {{ $faviconDarkExists := fileExists (path.Join "static" "favicon-dark.svg") }}{{ $lightFavicon := "favicon.svg" | relURL }}{{ $darkFavicon := "favicon-dark.svg" | relURL }}{{ $favicon := partial "utils/favicon.html" . }}{{ with $favicon.path }}{{ $lightFavicon = . }}{{ $faviconDarkExists = false }}{{ end }}{{ with $favicon.dark }}{{ $darkFavicon = . }}{{ $faviconDarkExists = true }}{{ end }}
+// The favicon link carries its own dark variant, so each page swaps the icon it actually links.
 (function () {
   const faviconEl = document.getElementById("favicon-svg");
-  const faviconDarkExists = "{{ $faviconDarkExists }}" === "true";
+  const darkFavicon = faviconEl && faviconEl.dataset.darkHref;
 
-  if (faviconEl && faviconDarkExists) {
-    const lightFavicon = '{{ $lightFavicon }}';
-    const darkFavicon = '{{ $darkFavicon }}';
+  if (darkFavicon) {
+    const lightFavicon = faviconEl.getAttribute("href");
 
     const darkModeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 

@@ -1,14 +1,15 @@
 {{- $favicon := partial "utils/favicon.html" . -}}
 {{- /* Links stay unindented so the rendered head carries no leading whitespace; see .prettierignore. */ -}}
+{{- /* data-dark-href carries this page's dark variant to assets/js/core/favicon.js. */ -}}
 {{- if $favicon.path -}}
 {{- if $favicon.type -}}
-<link rel="icon" href="{{ $favicon.path }}" type="{{ $favicon.type }}" id="favicon-svg" />
+<link rel="icon" href="{{ $favicon.path }}" type="{{ $favicon.type }}" id="favicon-svg"{{ with $favicon.dark }} data-dark-href="{{ . }}"{{ end }} />
 {{- else -}}
-<link rel="icon" href="{{ $favicon.path }}" id="favicon-svg" />
+<link rel="icon" href="{{ $favicon.path }}" id="favicon-svg"{{ with $favicon.dark }} data-dark-href="{{ . }}"{{ end }} />
 {{- end }}
 {{ else -}}
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32" />
-<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" id="favicon-svg"{{ if fileExists (path.Join "static" "favicon-dark.svg") }} data-dark-href="{{ "favicon-dark.svg" | relURL }}"{{ end }} />
 <link rel="icon" href="{{ "favicon-16x16.png" | relURL }}" type="image/png" sizes="16x16" />
 <link rel="icon" href="{{ "favicon-32x32.png" | relURL }}" type="image/png" sizes="32x32" />
 {{ end -}}
