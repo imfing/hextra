@@ -1,6 +1,16 @@
+{{- $favicon := partial "utils/favicon.html" . -}}
+{{- /* Links stay unindented so the rendered head carries no leading whitespace; see .prettierignore. */ -}}
+{{- if $favicon.path -}}
+{{- if $favicon.type -}}
+<link rel="icon" href="{{ $favicon.path }}" type="{{ $favicon.type }}" id="favicon-svg" />
+{{- else -}}
+<link rel="icon" href="{{ $favicon.path }}" id="favicon-svg" />
+{{- end }}
+{{ else -}}
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32" />
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" id="favicon-svg" />
 <link rel="icon" href="{{ "favicon-16x16.png" | relURL }}" type="image/png" sizes="16x16" />
 <link rel="icon" href="{{ "favicon-32x32.png" | relURL }}" type="image/png" sizes="32x32" />
+{{ end -}}
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" sizes="180x180" />
 <link fetchpriority="low" href="{{ "site.webmanifest" | relURL }}" rel="manifest" />

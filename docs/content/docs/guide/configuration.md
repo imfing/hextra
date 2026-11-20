@@ -289,6 +289,24 @@ For enhanced dark mode support, add `favicon-dark.svg` to your `static` folder a
 
 The dark mode favicon switching works across all modern browsers, including Firefox, and provides a seamless experience that matches your site's theme.
 
+#### Custom Favicon File
+
+To use a favicon in another format, such as PNG, ICO, or WebP, or a file with a different name, set its path under `params.favicon`:
+
+```yaml {filename="hugo.yaml"}
+params:
+  favicon:
+    path: images/favicon.png
+    # Optional: used when the system is set to dark mode
+    dark: images/favicon-dark.png
+```
+
+Paths are relative to the `static` folder, without a leading slash, or a full URL. The `type` attribute of the icon link is inferred from the file extension (`avif`, `gif`, `ico`, `jpg`, `jpeg`, `png`, `svg`, `webp`).
+If `dark` uses a different format from `path`, the `type` attribute is left out.
+
+When `path` is set, Hextra links only this file and its `dark` variant as the favicon, in place of the theme's `favicon.ico`, `favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png` and `favicon-dark.svg`.
+`apple-touch-icon.png` and `site.webmanifest` are still linked, so override them in your `static` folder as shown above.
+
 #### Additional Formats
 
 While `favicon.ico` is generally for older browsers, modern browsers support SVG favicons which are preferred for their scalability and small file size.

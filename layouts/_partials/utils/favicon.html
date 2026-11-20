@@ -1,0 +1,17 @@
+{{/* Resolve the favicon set by params.favicon.path and params.favicon.dark. Returns an empty dict when no path is set. */}}
+
+{{- $result := dict -}}
+{{- $favicon := site.Params.favicon -}}
+
+{{- if and (reflect.IsMap $favicon) $favicon.path -}}
+  {{- $types := dict "avif" "image/avif" "gif" "image/gif" "ico" "image/x-icon" "jpeg" "image/jpeg" "jpg" "image/jpeg" "png" "image/png" "svg" "image/svg+xml" "webp" "image/webp" -}}
+  {{- $type := index $types (strings.TrimPrefix "." (path.Ext $favicon.path | lower)) | default "" -}}
+  {{- $result = dict "path" ($favicon.path | relURL) "type" $type -}}
+  {{- with $favicon.dark -}}
+    {{- $darkType := index $types (strings.TrimPrefix "." (path.Ext . | lower)) | default "" -}}
+    {{/* The dark variant only swaps href, so drop the type hint when the two formats differ. */}}
+    {{- $result = dict "path" $result.path "dark" (. | relURL) "type" (cond (eq $type $darkType) $type "") -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $result -}}

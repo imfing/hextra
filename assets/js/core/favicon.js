@@ -1,11 +1,11 @@
-// {{ $faviconDarkExists := fileExists (path.Join "static" "favicon-dark.svg") }}
+// {{ $faviconDarkExists := fileExists (path.Join "static" "favicon-dark.svg") }}{{ $lightFavicon := "favicon.svg" | relURL }}{{ $darkFavicon := "favicon-dark.svg" | relURL }}{{ $favicon := partial "utils/favicon.html" . }}{{ with $favicon.path }}{{ $lightFavicon = . }}{{ $faviconDarkExists = false }}{{ end }}{{ with $favicon.dark }}{{ $darkFavicon = . }}{{ $faviconDarkExists = true }}{{ end }}
 (function () {
   const faviconEl = document.getElementById("favicon-svg");
   const faviconDarkExists = "{{ $faviconDarkExists }}" === "true";
 
   if (faviconEl && faviconDarkExists) {
-    const lightFavicon = '{{ "favicon.svg" | relURL }}';
-    const darkFavicon = '{{ "favicon-dark.svg" | relURL }}';
+    const lightFavicon = '{{ $lightFavicon }}';
+    const darkFavicon = '{{ $darkFavicon }}';
 
     const darkModeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
