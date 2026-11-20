@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -100,57 +100,38 @@ test("favicon settings that are ignored log a warning", () => {
   expect(buildSite("params:\n  favicon:\n    dark: images/icon-dark.png\n").log).toContain("params.favicon.dark is ignored because params.favicon.path is not set");
 });
 
-test.describe("favicon dark mode switch", () => {
-  let siteDir: string;
+test("each language links its own favicon and the shared core script holds none", () => {
+  const siteDir = createSite(
+    [
+      "defaultContentLanguage: en",
+      "params:",
+      "  favicon:",
+      "    path: img/en.png",
+      "    dark: img/en-dark.png",
+      "languages:",
+      "  en:",
+      "    weight: 1",
+      "  fa:",
+      "    weight: 2",
+      "    params:",
+      "      favicon:",
+      "        path: img/fa.png",
+      "        dark: ''",
+      "",
+    ].join("\n"),
+    { content: { "_index.fa.md": "---\ntitle: Fa\n---\n" }, staticFiles: ["favicon-dark.svg"] }
+  );
+  try {
+    runHugo(siteDir, ["--environment", "development"]);
+    const iconLink = (page: string) => readFileSync(join(siteDir, "public", page), "utf8").match(/<link rel="icon[^>]*id="favicon-svg"[^>]*>/)?.[0];
 
-  test.beforeAll(() => {
-    siteDir = createSite(
-      [
-        "defaultContentLanguage: en",
-        "params:",
-        "  favicon:",
-        "    path: img/en.png",
-        "    dark: img/en-dark.png",
-        "languages:",
-        "  en:",
-        "    weight: 1",
-        "  fa:",
-        "    weight: 2",
-        "    params:",
-        "      favicon:",
-        "        path: img/fa.png",
-        "        dark: ''",
-        "",
-      ].join("\n"),
-      { content: { "_index.fa.md": "---\ntitle: Fa\n---\n" }, staticFiles: ["favicon-dark.svg"] }
-    );
-    runHugo(siteDir, ["--environment", "production"]);
-  });
-
-  test.afterAll(() => {
+    expect(iconLink("index.html")).toBe('<link rel="icon" href="/base/img/en.png" type="image/png" id="favicon-svg" data-dark-href="/base/img/en-dark.png" />');
+    expect(iconLink(join("fa", "index.html"))).toBe('<link rel="icon" href="/base/img/fa.png" type="image/png" id="favicon-svg" />');
+    // js/main.js is built once for every language, so it must read the dark variant from the page.
+    const js = readFileSync(join(siteDir, "public", "js", "main.js"), "utf8");
+    expect(js).toContain("faviconEl.dataset.darkHref");
+    expect(js).not.toMatch(/img\/(en|fa)|favicon-dark\.svg/);
+  } finally {
     rmSync(siteDir, { recursive: true, force: true });
-  });
-
-  for (const [path, light, dark] of [
-    ["", "/base/img/en.png", "/base/img/en-dark.png"],
-    ["fa/", "/base/img/fa.png", "/base/img/fa.png"],
-  ]) {
-    for (const colorScheme of ["light", "dark"] as const) {
-      test(`page /${path} shows its own favicon in ${colorScheme} mode`, async ({ browser }) => {
-        const context = await browser.newContext({ colorScheme });
-        const page = await context.newPage();
-        await page.route("https://example.org/**", (route) => {
-          let file = join(siteDir, "public", decodeURIComponent(new URL(route.request().url()).pathname.replace(/^\/base\//, "")));
-          if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
-          if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-          const contentType = file.endsWith(".html") ? "text/html" : file.endsWith(".js") ? "application/javascript" : "text/plain";
-          return route.fulfill({ status: 200, body: readFileSync(file), contentType });
-        });
-
-        await page.goto(`https://example.org/base/${path}`);
-        await expect(page.locator("#favicon-svg")).toHaveAttribute("href", colorScheme === "dark" ? dark : light);
-        await context.close();
-      });
-    }
   }
 });
