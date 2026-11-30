@@ -1,0 +1,98 @@
+import { test, expect } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+// Keyword colors of the GitHub styles that Hextra bundles as a fallback.
+const GITHUB_LIGHT_KEYWORD = "#cf222e";
+const GITHUB_DARK_KEYWORD = "#ff7b72";
+
+// css.ChromaStyles, which Hextra uses to generate the styles, is new in Hugo v0.165.0.
+function supportsChromaStyles(): boolean {
+  const version = execFileSync("hugo", ["version"], { encoding: "utf8" }).match(/v(\d+)\.(\d+)\.(\d+)/);
+  if (!version) throw new Error("cannot parse `hugo version` output");
+  const [major, minor] = version.slice(1).map(Number);
+  return major > 0 || minor >= 165;
+}
+
+function buildSite(style: string): string {
+  const siteDir = mkdtempSync(join(tmpdir(), "hextra-highlight-"));
+  const contentDir = join(siteDir, "content");
+  const publishDir = join(siteDir, "public");
+  const themesDir = join(siteDir, "themes");
+
+  try {
+    mkdirSync(contentDir);
+    mkdirSync(themesDir);
+    symlinkSync(process.cwd(), join(themesDir, "hextra"), "dir");
+
+    writeFileSync(
+      join(siteDir, "hugo.yaml"),
+      `title: Test
+baseURL: https://example.org/
+theme: hextra
+markup:
+  highlight:
+    noClasses: false
+    style: ${style}
+`
+    );
+    writeFileSync(
+      join(contentDir, "_index.md"),
+      `---
+title: Code
+---
+
+\`\`\`python
+def say_hello():
+    print("Hello!")
+\`\`\`
+`
+    );
+
+    try {
+      execFileSync("hugo", ["--source", siteDir, "--themesDir", themesDir, "--destination", publishDir], {
+        cwd: process.cwd(),
+        stdio: "pipe",
+      });
+    } catch (error: any) {
+      throw new Error(`hugo build failed:\n${error.stderr?.toString() ?? error.message}`);
+    }
+
+    const html = readFileSync(join(publishDir, "index.html"), "utf8");
+    const stylesheetPath = html.match(/href="([^"]*\/css\/compiled\/main[^"]*\.css)"/)?.[1];
+    expect(stylesheetPath, "Hextra should publish the main stylesheet").toBeTruthy();
+
+    return readFileSync(join(publishDir, new URL(stylesheetPath!, "https://example.org").pathname), "utf8");
+  } finally {
+    rmSync(siteDir, { recursive: true, force: true });
+  }
+}
+
+test("syntax highlighting follows markup.highlight.style in light and dark mode", () => {
+  test.skip(!supportsChromaStyles(), "requires Hugo >= 0.165.0");
+  const css = buildSite("gruvbox");
+
+  // gruvbox is a dark style; Hextra pairs it with gruvbox-light for light mode.
+  expect(css).toMatch(/\.dark \.chroma\{[^}]*background-color:#282828/);
+  expect(css).toMatch(/\.light \.chroma\{[^}]*background-color:#fbf1c7/);
+
+  // No bundled GitHub token colors may mix with the configured style.
+  expect(css).not.toContain(GITHUB_LIGHT_KEYWORD);
+  expect(css).not.toContain(GITHUB_DARK_KEYWORD);
+});
+
+test("precompiled main.css does not bundle syntax highlighting token colors", () => {
+  const css = readFileSync(join(process.cwd(), "assets/css/compiled/main.css"), "utf8");
+
+  expect(css).not.toMatch(/\.chroma \.k\s*\{/);
+});
+
+test("older Hugo versions fall back to the bundled GitHub styles", () => {
+  test.skip(supportsChromaStyles(), "requires Hugo < 0.165.0");
+  const css = buildSite("gruvbox");
+
+  expect(css).toMatch(new RegExp(`\\.light \\.chroma \\.k\\{color:${GITHUB_LIGHT_KEYWORD}`));
+  expect(css).toMatch(new RegExp(`\\.dark \\.chroma \\.k\\{color:${GITHUB_DARK_KEYWORD}`));
+});

@@ -1,90 +1,321 @@
-/* Light theme for syntax highlight */
-/* Generated using `hugo gen chromastyles --style=github` */
-.highlight {
-  /* Background  .bg { background-color: #ffffff; } */
-  /* PreWrapper  .chroma { background-color: #ffffff; } */
-  /* Other .chroma .x {  } */
-  /* Error */ .chroma .err { color: #a61717; background-color: #e3d2d2 }
-  /* CodeLine .chroma .cl {  } */
-  /* LineLink */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit }
-  /* LineTableTD .chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; } */
-  /* LineTable .chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; } */
-  /* LineHighlight .chroma .hl { background-color: #ffffcc } */
-  /* LineNumbersTable .chroma .lnt { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #7f7f7f } */
-  /* LineNumbers .chroma .ln { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #7f7f7f } */
-  /* Line */ .chroma .line { display: flex; }
-  /* Keyword */ .chroma .k { color: #000000; font-weight: bold }
-  /* KeywordConstant */ .chroma .kc { color: #000000; font-weight: bold }
-  /* KeywordDeclaration */ .chroma .kd { color: #000000; font-weight: bold }
-  /* KeywordNamespace */ .chroma .kn { color: #000000; font-weight: bold }
-  /* KeywordPseudo */ .chroma .kp { color: #000000; font-weight: bold }
-  /* KeywordReserved */ .chroma .kr { color: #000000; font-weight: bold }
-  /* KeywordType */ .chroma .kt { color: #445588; font-weight: bold }
-  /* Name .chroma .n {  } */
-  /* NameAttribute */ .chroma .na { color: #008080 }
-  /* NameBuiltin */ .chroma .nb { color: #0086b3 }
-  /* NameBuiltinPseudo */ .chroma .bp { color: #999999 }
-  /* NameClass */ .chroma .nc { color: #445588; font-weight: bold }
-  /* NameConstant */ .chroma .no { color: #008080 }
-  /* NameDecorator */ .chroma .nd { color: #3c5d5d; font-weight: bold }
-  /* NameEntity */ .chroma .ni { color: #800080 }
-  /* NameException */ .chroma .ne { color: #990000; font-weight: bold }
-  /* NameFunction */ .chroma .nf { color: #990000; font-weight: bold }
-  /* NameFunctionMagic .chroma .fm {  } */
-  /* NameLabel */ .chroma .nl { color: #990000; font-weight: bold }
-  /* NameNamespace */ .chroma .nn { color: #555555 }
-  /* NameOther .chroma .nx {  } */
-  /* NameProperty .chroma .py {  } */
-  /* NameTag */ .chroma .nt { color: #000080 }
-  /* NameVariable */ .chroma .nv { color: #008080 }
-  /* NameVariableClass */ .chroma .vc { color: #008080 }
-  /* NameVariableGlobal */ .chroma .vg { color: #008080 }
-  /* NameVariableInstance */ .chroma .vi { color: #008080 }
-  /* NameVariableMagic .chroma .vm {  } */
-  /* Literal .chroma .l {  } */
-  /* LiteralDate .chroma .ld {  } */
-  /* LiteralString */ .chroma .s { color: #dd1144 }
-  /* LiteralStringAffix */ .chroma .sa { color: #dd1144 }
-  /* LiteralStringBacktick */ .chroma .sb { color: #dd1144 }
-  /* LiteralStringChar */ .chroma .sc { color: #dd1144 }
-  /* LiteralStringDelimiter */ .chroma .dl { color: #dd1144 }
-  /* LiteralStringDoc */ .chroma .sd { color: #dd1144 }
-  /* LiteralStringDouble */ .chroma .s2 { color: #dd1144 }
-  /* LiteralStringEscape */ .chroma .se { color: #dd1144 }
-  /* LiteralStringHeredoc */ .chroma .sh { color: #dd1144 }
-  /* LiteralStringInterpol */ .chroma .si { color: #dd1144 }
-  /* LiteralStringOther */ .chroma .sx { color: #dd1144 }
-  /* LiteralStringRegex */ .chroma .sr { color: #009926 }
-  /* LiteralStringSingle */ .chroma .s1 { color: #dd1144 }
-  /* LiteralStringSymbol */ .chroma .ss { color: #990073 }
-  /* LiteralNumber */ .chroma .m { color: #009999 }
-  /* LiteralNumberBin */ .chroma .mb { color: #009999 }
-  /* LiteralNumberFloat */ .chroma .mf { color: #009999 }
-  /* LiteralNumberHex */ .chroma .mh { color: #009999 }
-  /* LiteralNumberInteger */ .chroma .mi { color: #009999 }
-  /* LiteralNumberIntegerLong */ .chroma .il { color: #009999 }
-  /* LiteralNumberOct */ .chroma .mo { color: #009999 }
-  /* Operator */ .chroma .o { color: #000000; font-weight: bold }
-  /* OperatorWord */ .chroma .ow { color: #000000; font-weight: bold }
-  /* Punctuation .chroma .p {  } */
-  /* Comment */ .chroma .c { color: #999988; font-style: italic }
-  /* CommentHashbang */ .chroma .ch { color: #999988; font-style: italic }
-  /* CommentMultiline */ .chroma .cm { color: #999988; font-style: italic }
-  /* CommentSingle */ .chroma .c1 { color: #999988; font-style: italic }
-  /* CommentSpecial */ .chroma .cs { color: #999999; font-weight: bold; font-style: italic }
-  /* CommentPreproc */ .chroma .cp { color: #999999; font-weight: bold; font-style: italic }
-  /* CommentPreprocFile */ .chroma .cpf { color: #999999; font-weight: bold; font-style: italic }
-  /* Generic .chroma .g {  } */
-  /* GenericDeleted */ .chroma .gd { color: #000000; background-color: #ffdddd }
-  /* GenericEmph */ .chroma .ge { color: #000000; font-style: italic }
-  /* GenericError */ .chroma .gr { color: #aa0000 }
-  /* GenericHeading */ .chroma .gh { color: #999999 }
-  /* GenericInserted */ .chroma .gi { color: #000000; background-color: #ddffdd }
-  /* GenericOutput */ .chroma .go { color: #888888 }
-  /* GenericPrompt */ .chroma .gp { color: #555555 }
-  /* GenericStrong */ .chroma .gs { font-weight: bold }
-  /* GenericSubheading */ .chroma .gu { color: #aaaaaa }
-  /* GenericTraceback */ .chroma .gt { color: #aa0000 }
-  /* GenericUnderline */ .chroma .gl { text-decoration: underline }
-  /* TextWhitespace */ .chroma .w { color: #bbbbbb }
+/*
+  Fallback light syntax-highlighting styles for Hugo < 0.165.0.
+  On Hugo >= 0.165.0 Hextra generates these at build time from
+  `markup.highlight.style` (see layouts/_partials/utils/hugo-compat/chroma-styles.html).
+  Generated with css.ChromaStyles (style "github", mode "light", modeSelector true).
+*/
+/* Background */
+.light .bg {
+  background-color: #f7f7f7;
+}
+/* PreWrapper */
+.light .chroma {
+  background-color: #f7f7f7;
+  -webkit-text-size-adjust: none;
+}
+/* Error */
+.light .chroma .err {
+  color: #f6f8fa;
+  background-color: #82071e;
+}
+/* LineLink */
+.light .chroma .lnlinks {
+  outline: none;
+  text-decoration: none;
+  color: inherit;
+}
+/* LineTableTD */
+.light .chroma .lntd {
+  vertical-align: top;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+/* LineTable */
+.light .chroma .lntable {
+  border-spacing: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+/* LineHighlight */
+.light .chroma .hl {
+  background-color: #dedede;
+}
+/* LineNumbersTable */
+.light .chroma .lnt {
+  white-space: pre;
+  -webkit-user-select: none;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0 0.4em 0 0.4em;
+  color: #7f7f7f;
+}
+/* LineNumbers */
+.light .chroma .ln {
+  white-space: pre;
+  -webkit-user-select: none;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0 0.4em 0 0.4em;
+  color: #7f7f7f;
+}
+/* Line */
+.light .chroma .line {
+  display: flex;
+}
+/* Keyword */
+.light .chroma .k {
+  color: #cf222e;
+}
+/* KeywordConstant */
+.light .chroma .kc {
+  color: #cf222e;
+}
+/* KeywordDeclaration */
+.light .chroma .kd {
+  color: #cf222e;
+}
+/* KeywordNamespace */
+.light .chroma .kn {
+  color: #cf222e;
+}
+/* KeywordPseudo */
+.light .chroma .kp {
+  color: #cf222e;
+}
+/* KeywordReserved */
+.light .chroma .kr {
+  color: #cf222e;
+}
+/* KeywordType */
+.light .chroma .kt {
+  color: #cf222e;
+}
+/* NameAttribute */
+.light .chroma .na {
+  color: #1f2328;
+}
+/* NameClass */
+.light .chroma .nc {
+  color: #1f2328;
+}
+/* NameConstant */
+.light .chroma .no {
+  color: #0550ae;
+}
+/* NameDecorator */
+.light .chroma .nd {
+  color: #0550ae;
+}
+/* NameEntity */
+.light .chroma .ni {
+  color: #6639ba;
+}
+/* NameLabel */
+.light .chroma .nl {
+  color: #900;
+  font-weight: bold;
+}
+/* NameNamespace */
+.light .chroma .nn {
+  color: #24292e;
+}
+/* NameOther */
+.light .chroma .nx {
+  color: #1f2328;
+}
+/* NameTag */
+.light .chroma .nt {
+  color: #0550ae;
+}
+/* NameBuiltin */
+.light .chroma .nb {
+  color: #6639ba;
+}
+/* NameBuiltinPseudo */
+.light .chroma .bp {
+  color: #6a737d;
+}
+/* NameVariable */
+.light .chroma .nv {
+  color: #953800;
+}
+/* NameVariableClass */
+.light .chroma .vc {
+  color: #953800;
+}
+/* NameVariableGlobal */
+.light .chroma .vg {
+  color: #953800;
+}
+/* NameVariableInstance */
+.light .chroma .vi {
+  color: #953800;
+}
+/* NameVariableMagic */
+.light .chroma .vm {
+  color: #953800;
+}
+/* NameFunction */
+.light .chroma .nf {
+  color: #6639ba;
+}
+/* NameFunctionMagic */
+.light .chroma .fm {
+  color: #6639ba;
+}
+/* LiteralString */
+.light .chroma .s {
+  color: #0a3069;
+}
+/* LiteralStringAffix */
+.light .chroma .sa {
+  color: #0a3069;
+}
+/* LiteralStringBacktick */
+.light .chroma .sb {
+  color: #0a3069;
+}
+/* LiteralStringChar */
+.light .chroma .sc {
+  color: #0a3069;
+}
+/* LiteralStringDelimiter */
+.light .chroma .dl {
+  color: #0a3069;
+}
+/* LiteralStringDoc */
+.light .chroma .sd {
+  color: #0a3069;
+}
+/* LiteralStringDouble */
+.light .chroma .s2 {
+  color: #0a3069;
+}
+/* LiteralStringEscape */
+.light .chroma .se {
+  color: #0a3069;
+}
+/* LiteralStringHeredoc */
+.light .chroma .sh {
+  color: #0a3069;
+}
+/* LiteralStringInterpol */
+.light .chroma .si {
+  color: #0a3069;
+}
+/* LiteralStringOther */
+.light .chroma .sx {
+  color: #0a3069;
+}
+/* LiteralStringRegex */
+.light .chroma .sr {
+  color: #0a3069;
+}
+/* LiteralStringSingle */
+.light .chroma .s1 {
+  color: #0a3069;
+}
+/* LiteralStringSymbol */
+.light .chroma .ss {
+  color: #032f62;
+}
+/* LiteralNumber */
+.light .chroma .m {
+  color: #0550ae;
+}
+/* LiteralNumberBin */
+.light .chroma .mb {
+  color: #0550ae;
+}
+/* LiteralNumberFloat */
+.light .chroma .mf {
+  color: #0550ae;
+}
+/* LiteralNumberHex */
+.light .chroma .mh {
+  color: #0550ae;
+}
+/* LiteralNumberInteger */
+.light .chroma .mi {
+  color: #0550ae;
+}
+/* LiteralNumberIntegerLong */
+.light .chroma .il {
+  color: #0550ae;
+}
+/* LiteralNumberOct */
+.light .chroma .mo {
+  color: #0550ae;
+}
+/* Operator */
+.light .chroma .o {
+  color: #0550ae;
+}
+/* OperatorWord */
+.light .chroma .ow {
+  color: #0550ae;
+}
+/* OperatorReserved */
+.light .chroma .or {
+  color: #0550ae;
+}
+/* Punctuation */
+.light .chroma .p {
+  color: #1f2328;
+}
+/* Comment */
+.light .chroma .c {
+  color: #57606a;
+}
+/* CommentHashbang */
+.light .chroma .ch {
+  color: #57606a;
+}
+/* CommentMultiline */
+.light .chroma .cm {
+  color: #57606a;
+}
+/* CommentSingle */
+.light .chroma .c1 {
+  color: #57606a;
+}
+/* CommentSpecial */
+.light .chroma .cs {
+  color: #57606a;
+}
+/* CommentPreproc */
+.light .chroma .cp {
+  color: #57606a;
+}
+/* CommentPreprocFile */
+.light .chroma .cpf {
+  color: #57606a;
+}
+/* GenericDeleted */
+.light .chroma .gd {
+  color: #82071e;
+  background-color: #ffebe9;
+}
+/* GenericEmph */
+.light .chroma .ge {
+  color: #1f2328;
+}
+/* GenericInserted */
+.light .chroma .gi {
+  color: #116329;
+  background-color: #dafbe1;
+}
+/* GenericOutput */
+.light .chroma .go {
+  color: #1f2328;
+}
+/* GenericUnderline */
+.light .chroma .gl {
+  text-decoration: underline;
+}
+/* TextWhitespace */
+.light .chroma .w {
+  color: #fff;
 }
