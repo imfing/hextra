@@ -163,3 +163,88 @@ sidebar:
     rmSync(siteDir, { recursive: true, force: true });
   }
 });
+
+test("mobile sidebar links main menu entries to pages that are not rendered like the navbar does", async ({
+  page,
+}) => {
+  const siteDir = mkdtempSync(join(tmpdir(), "hextra-mobile-menu-"));
+  const contentDir = join(siteDir, "content");
+  const publishDir = join(siteDir, "public");
+  const themesDir = join(siteDir, "themes");
+
+  mkdirSync(join(contentDir, "bundle"), { recursive: true });
+  mkdirSync(themesDir);
+  symlinkSync(process.cwd(), join(themesDir, "hextra"), "dir");
+  writeFileSync(
+    join(siteDir, "hugo.yaml"),
+    `title: Test
+theme: hextra
+menu:
+  main:
+    - identifier: topics
+      name: Topics
+      weight: 1
+    - name: Rendered
+      pageRef: /rendered
+      parent: topics
+      weight: 1
+    - name: Hidden
+      pageRef: /hidden
+      parent: topics
+      weight: 2
+    - name: Bundle
+      pageRef: /bundle
+      parent: topics
+      weight: 3
+`,
+  );
+  writeFileSync(join(contentDir, "_index.md"), "---\ntitle: Home\n---\n");
+  writeFileSync(join(contentDir, "rendered.md"), "---\ntitle: Rendered\n---\n");
+  writeFileSync(
+    join(contentDir, "hidden.md"),
+    "---\ntitle: Hidden\nbuild:\n  render: never\n---\n",
+  );
+  writeFileSync(
+    join(contentDir, "bundle", "index.md"),
+    "---\ntitle: Bundle\nheadless: true\n---\n",
+  );
+
+  try {
+    execFileSync(
+      "hugo",
+      [
+        "--source",
+        siteDir,
+        "--themesDir",
+        themesDir,
+        "--destination",
+        publishDir,
+      ],
+      { cwd: process.cwd(), stdio: "pipe" },
+    );
+
+    const html = readFileSync(join(publishDir, "index.html"), "utf8");
+    await page.setContent(html);
+
+    // The first list in the sidebar is the mobile-only main menu.
+    const topicsGroup = page
+      .locator("aside.hextra-sidebar-container ul")
+      .first()
+      .locator("li")
+      .filter({ hasText: "Topics" })
+      .first();
+
+    await expect(topicsGroup.locator('a[href="/rendered/"]')).toHaveText(
+      "Rendered",
+    );
+    await expect(topicsGroup.locator('a[href="/hidden"]')).toHaveText(
+      "Hidden",
+    );
+    await expect(topicsGroup.locator('a[href="/bundle"]')).toHaveText(
+      "Bundle",
+    );
+    await expect(topicsGroup.locator('a[href=""]')).toHaveCount(0);
+  } finally {
+    rmSync(siteDir, { recursive: true, force: true });
+  }
+});

@@ -102,6 +102,12 @@
               {{- $childPage = . -}}
             {{- end -}}
           {{- end -}}
+          {{- /* A page that is not rendered (headless, build.render: never) has no permalink; link it like the navbar does. */ -}}
+          {{- with $childPage -}}
+            {{- if not .RelPermalink -}}
+              {{- $childPage = false -}}
+            {{- end -}}
+          {{- end -}}
           {{- with $childPage -}}
             {{- if ne .Params.sidebar.exclude true -}}
               {{- $childEntries = $childEntries | append (dict "title" $childTitle "link" .RelPermalink) -}}
