@@ -1,0 +1,20 @@
+{{/* Returns a slice of CSS resources with the syntax-highlighting styles for light and dark mode.
+
+  Hugo v0.165.0 added css.ChromaStyles, which generates the stylesheet from
+  `markup.highlight.style` in the site configuration. Both stylesheets are scoped
+  under the `light` / `dark` class that Hextra sets on the root element, so rules
+  from one mode never leak into the other.
+
+  Keep the bundled GitHub fallback so Hextra can continue supporting Hugo >= 0.146.0.
+*/}}
+{{- $styles := slice -}}
+{{- if ge (hugo.Version) "0.165.0" -}}
+  {{- range slice "light" "dark" -}}
+    {{- $opts := dict "mode" . "modeSelector" true "targetPath" (printf "css/chroma-%s.css" .) -}}
+    {{- $styles = $styles | append (css.ChromaStyles $opts) -}}
+  {{- end -}}
+{{- else -}}
+  {{- $styles = slice (resources.Get "css/chroma/light.css") (resources.Get "css/chroma/dark.css") -}}
+{{- end -}}
+
+{{- return $styles -}}
