@@ -39,8 +39,23 @@
 
 {{- with . -}}
   {{- $isExternal := strings.HasPrefix .Destination "http" -}}
-  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isExternal }} target="_blank" rel="noopener"{{ end }}>
-    {{- .Text | safeHTML -}}
+  {{- $text := .Text -}}
+  {{- $imageTheme := "" -}}
+  {{- range slice "light" "dark" -}}
+    {{- $fragment := printf "#gh-%s-mode-only" . -}}
+    {{- if in $.Text $fragment -}}
+      {{- /* Match only complete image render-hook output. CSS cannot detect sibling text nodes. */ -}}
+      {{- $image := printf `<img src="[^"]*%s"[^>]*>` $fragment -}}
+      {{- $figure := printf `<figure>\s*(%s)\s*<figcaption>([^<]*)</figcaption>\s*</figure>` $image -}}
+      {{- if findRE (printf `^\s*(?:(?:%s|%s)\s*)+$` $image $figure) $.Text -}}
+        {{- $imageTheme = . -}}
+      {{- end -}}
+      {{- /* A block figure inside a linked paragraph makes browsers split the anchor. */ -}}
+      {{- $text = replaceRE $figure `<span class="hextra-image-figure" role="figure">${1}<span class="hextra-image-caption">${2}</span></span>` $text -}}
+    {{- end -}}
+  {{- end -}}
+  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isExternal }} target="_blank" rel="noopener"{{ end }}{{ with $imageTheme }} data-hextra-image-theme="{{ . }}"{{ end }}>
+    {{- $text | safeHTML -}}
     {{- if and .Page.Site.Params.externalLinkDecoration $isExternal -}}
       {{- partial "utils/icon.html" (dict "name" "arrow-up-right" "attributes" `class="hx:inline hx:rtl:rotate-270 hx:align-baseline" height="1em" aria-hidden="true"`) -}}
     {{- end -}}

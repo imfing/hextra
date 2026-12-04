@@ -200,6 +200,17 @@ Hugo はテキストの書式設定やリスト作成などに [Markdown](https:
 ![風景](https://picsum.photos/800/600 "Lorem Picsum")
 ```
 
+### ライトモードとダークモードの画像
+
+Markdownの画像URLにGitHubのテーマ用フラグメントを追加すると、ライトモードとダークモードで異なる画像を表示できます。同じMarkdownはGitHubのプレビューでも機能します。
+
+```markdown {filename=Markdown}
+![Diagram in light mode](diagram-light.png#gh-light-mode-only)
+![Diagram in dark mode](diagram-dark.png#gh-dark-mode-only)
+```
+
+キャプション付きの画像（タイトルを指定した画像）や、リンクで囲んだ画像でも使えます。このフラグメント構文はMarkdownの画像に適用され、Hugoの`figure`ショートコードには適用されません。
+
 より高度な機能が必要な場合は、Hugoの組み込み[Figureショートコード](https://gohugo.io/shortcodes/figure/)を使用してください。
 
 ## 設定

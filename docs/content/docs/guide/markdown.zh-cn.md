@@ -200,6 +200,17 @@ Hugo 支持使用 [Markdown](https://en.wikipedia.org/wiki/Markdown) 语法来�
 ![风景](https://picsum.photos/800/600 "Lorem Picsum")
 ```
 
+### 浅色和深色模式下的图片
+
+在 Markdown 图片 URL 末尾添加 GitHub 的主题片段，即可在浅色和深色模式下显示不同的图片。同样的 Markdown 写法也适用于 GitHub 预览：
+
+```markdown {filename=Markdown}
+![Diagram in light mode](diagram-light.png#gh-light-mode-only)
+![Diagram in dark mode](diagram-dark.png#gh-dark-mode-only)
+```
+
+这种写法也适用于带图注的图片（通过指定标题生成图注）和链接中的图片。此片段语法仅适用于 Markdown 图片，不适用于 Hugo 的 `figure` 短代码。
+
 如需更高级的功能，请使用 Hugo 内置的 [Figure 短代码](https://gohugo.io/shortcodes/figure/)。
 
 ## 配置

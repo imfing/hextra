@@ -10,7 +10,7 @@ test("Markdown image fragments select the visible image, caption and link by the
   mkdirSync(join(siteDir, "content"));
   mkdirSync(themesDir);
   symlinkSync(process.cwd(), join(themesDir, "hextra"), "dir");
-  writeFileSync(join(siteDir, "hugo.yaml"), "title: Test\nbaseURL: https://example.org/\ntheme: hextra\n");
+  writeFileSync(join(siteDir, "hugo.yaml"), "title: Test\nbaseURL: https://example.org/\ntheme: hextra\nparams:\n  externalLinkDecoration: true\n");
   writeFileSync(
     join(siteDir, "content", "_index.md"),
     `---
@@ -25,6 +25,17 @@ title: Home
 
 [![Linked light](light.png#gh-light-mode-only)](https://example.org/light)
 [![Linked dark](dark.png#gh-dark-mode-only)](https://example.org/dark)
+
+[![Paired light](light.png#gh-light-mode-only)![Paired dark](dark.png#gh-dark-mode-only)](https://example.org/paired)
+
+[![Text light](light.png#gh-light-mode-only) Light project](https://example.org/text-light)
+[![Text dark](dark.png#gh-dark-mode-only) Dark project](https://example.org/text-dark)
+[Captioned project ![Text caption](dark.png#gh-dark-mode-only "Project caption")](https://example.org/text-caption)
+
+[Before](https://example.org/before)
+[![Linked light caption](light.png#gh-light-mode-only "Light linked caption")](https://example.org/caption-light)
+[![Linked dark caption](dark.png#gh-dark-mode-only "Dark linked caption")](https://example.org/caption-dark)
+[After](https://example.org/after)
 `
   );
 
@@ -45,6 +56,32 @@ title: Home
       await expect(page.locator(`figure:has(> img[alt="${hidden === "dark" ? "Dark caption" : "Light caption"}"])`)).toBeHidden();
       await expect(page.locator(`a[href="https://example.org/${visible}"]:has(> img)`)).toBeVisible();
       await expect(page.locator(`a[href="https://example.org/${hidden}"]:has(> img)`)).toBeHidden();
+
+      const paired = page.locator('a[href="https://example.org/paired"]');
+      await expect(paired).toBeVisible();
+      await expect(paired.locator(`img[src$="#gh-${visible}-mode-only"]`)).toBeVisible();
+      await expect(paired.locator(`img[src$="#gh-${hidden}-mode-only"]`)).toBeHidden();
+
+      await expect(page.getByRole("link", { name: /Light project/ })).toBeVisible();
+      await expect(page.getByRole("link", { name: /Dark project/ })).toBeVisible();
+      await expect(page.locator(`a[href="https://example.org/text-${hidden}"] img`)).toBeHidden();
+      const captionedProject = page.locator('a[href="https://example.org/text-caption"]');
+      await expect(captionedProject).toBeVisible();
+      const projectCaption = captionedProject.getByText("Project caption", { exact: true });
+      if (dark) {
+        await expect(projectCaption).toBeVisible();
+      } else {
+        await expect(projectCaption).toBeHidden();
+      }
+
+      const visibleCaptionLink = page.locator(`a[href="https://example.org/caption-${visible}"]`);
+      await expect(visibleCaptionLink.locator(".hextra-image-caption")).toBeVisible();
+      await expect(page.locator(`a[href="https://example.org/caption-${hidden}"]`)).toBeHidden();
+      await page.getByRole("link", { name: "Before" }).focus();
+      await page.keyboard.press("Tab");
+      await expect(visibleCaptionLink).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(page.getByRole("link", { name: "After" })).toBeFocused();
     }
   } finally {
     rmSync(siteDir, { recursive: true, force: true });

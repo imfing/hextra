@@ -200,6 +200,17 @@ Hugo از [Markdown](https://en.wikipedia.org/wiki/Markdown) برای قالب�
 ![منظره](https://picsum.photos/800/600 "Lorem Picsum")
 ```
 
+### تصاویر حالت روشن و تاریک
+
+برای نمایش تصاویر متفاوت در حالت روشن و تاریک، پسوندهای حالت نمایش GitHub را به نشانی تصاویر Markdown اضافه کنید. همین Markdown در پیش‌نمایش GitHub هم کار می‌کند:
+
+```markdown {filename=Markdown}
+![Diagram in light mode](diagram-light.png#gh-light-mode-only)
+![Diagram in dark mode](diagram-dark.png#gh-dark-mode-only)
+```
+
+این روش برای تصاویر دارای عنوان (که به‌صورت زیرنویس نمایش داده می‌شود) و تصاویر داخل پیوند نیز کار می‌کند. این نحو فقط برای تصاویر Markdown است، نه کد کوتاه `figure` در Hugo.
+
 برای عملکرد پیشرفته‌تر، از [shortcode Figure](https://gohugo.io/shortcodes/figure/) داخلی Hugo استفاده کنید.
 
 ## پیکربندی

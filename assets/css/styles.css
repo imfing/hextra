@@ -88,14 +88,14 @@ body {
 /* Match GitHub's Markdown image theme fragments, including captions and linked images. */
 @layer base {
   html:not(.dark) img[src$="#gh-dark-mode-only"],
-  html:not(.dark) figure:has(> img[src$="#gh-dark-mode-only"]),
-  html:not(.dark) a:has(> img[src$="#gh-dark-mode-only"]) {
+  html:not(.dark) :is(figure, .hextra-image-figure):has(> img[src$="#gh-dark-mode-only"]),
+  html:not(.dark) a[data-hextra-image-theme="dark"] {
     display: none;
   }
 
   html.dark img[src$="#gh-light-mode-only"],
-  html.dark figure:has(> img[src$="#gh-light-mode-only"]),
-  html.dark a:has(> img[src$="#gh-light-mode-only"]) {
+  html.dark :is(figure, .hextra-image-figure):has(> img[src$="#gh-light-mode-only"]),
+  html.dark a[data-hextra-image-theme="light"] {
     display: none;
   }
 }
