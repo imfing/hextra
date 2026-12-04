@@ -196,6 +196,10 @@ menu:
       pageRef: /bundle
       parent: topics
       weight: 3
+    - name: Excluded
+      pageRef: /excluded
+      parent: topics
+      weight: 4
 `,
   );
   writeFileSync(join(contentDir, "_index.md"), "---\ntitle: Home\n---\n");
@@ -203,6 +207,10 @@ menu:
   writeFileSync(
     join(contentDir, "hidden.md"),
     "---\ntitle: Hidden\nbuild:\n  render: never\n---\n",
+  );
+  writeFileSync(
+    join(contentDir, "excluded.md"),
+    "---\ntitle: Excluded\nbuild:\n  render: never\nsidebar:\n  exclude: true\n---\n",
   );
   writeFileSync(
     join(contentDir, "bundle", "index.md"),
@@ -243,6 +251,7 @@ menu:
     await expect(topicsGroup.locator('a[href="/bundle"]')).toHaveText(
       "Bundle",
     );
+    await expect(topicsGroup.locator('a[href="/excluded"]')).toHaveCount(0);
     await expect(topicsGroup.locator('a[href=""]')).toHaveCount(0);
   } finally {
     rmSync(siteDir, { recursive: true, force: true });
