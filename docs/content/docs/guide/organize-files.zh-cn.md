@@ -67,6 +67,18 @@ cascade:
 
 上述示例配置确保 `content/my-docs/` 内的内容文件默认会被视为文档（`docs` 类型）。
 
+要在扁平的内容结构（没有 `content/docs/` 目录）下让整个站点使用 `docs` 布局，可以在根目录的 `content/_index.md` 中设置 cascade。将其限制为 `home`、`section` 和 `page` 类型，这样 `/tags/` 等分类页面会保留自己的布局：
+
+```yaml {filename="content/_index.md"}
+---
+title: My Site
+cascade:
+  - target:
+      kind: "{home,section,page}"
+    type: docs
+---
+```
+
 ## 侧边栏导航
 
 侧边栏导航会根据内容组织按字母顺序自动生成。要手动配置侧边栏顺序，可以在 Markdown 文件的 front matter 中使用 `weight` 参数。
