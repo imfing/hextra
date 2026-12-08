@@ -8,8 +8,19 @@
 .hextra-code-block {
   @apply hx:text-[.9em] hx:leading-5;
 
+  /*
+    Hextra's tint is layered over the highlight style's own background with
+    `background-image`, so it shows on every block whatever the style is.
+  */
+  --hextra-code-tint: color-mix(in srgb, var(--hx-color-primary-700) 5%, transparent);
+
   pre {
-    @apply hx:text-[.9em] hx:bg-primary-700/5 hx:overflow-x-auto hx:font-medium hx:subpixel-antialiased hx:dark:bg-primary-300/10 hx:contrast-more:border hx:contrast-more:border-primary-900/20 hx:contrast-more:contrast-150 hx:contrast-more:dark:border-primary-100/40;
+    background-image: linear-gradient(var(--hextra-code-tint), var(--hextra-code-tint));
+    @apply hx:text-[.9em] hx:overflow-x-auto hx:font-medium hx:subpixel-antialiased hx:contrast-more:border hx:contrast-more:border-primary-900/20 hx:contrast-more:contrast-150 hx:contrast-more:dark:border-primary-100/40;
+  }
+
+  .dark & {
+    --hextra-code-tint: color-mix(in srgb, var(--hx-color-primary-300) 10%, transparent);
   }
 
   .hextra-code-filename {
