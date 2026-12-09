@@ -11,7 +11,8 @@
   - base (local path) only (no css):
     - Link directly to "{{ base }}/katex[.min].css" (no processing).
   - Nothing set:
-    - Default to a KaTeX release line compatible with Hugo; same as remote path above.
+    - Default to the KaTeX release pinned in data/hextra/vendor.yaml for the Hugo version;
+      same as remote path above, and the stylesheet is verified against its pinned hash.
 
   Additional:
   - assets: optional list to publish extra assets. CSS/JS get tags with integrity (JS loads async).
@@ -19,6 +20,8 @@
 {{- $noop := .WordCount -}}
 
 {{- $katexBase := "" -}}
+{{- /* Set when the pinned default from data/hextra/vendor.yaml is used, to verify the stylesheet. */ -}}
+{{- $katexLib := "" -}}
 {{- with site.Params.math.katex.base -}}
   {{- $katexBase = . -}}
 {{- else -}}
@@ -30,11 +33,11 @@
       Hugo's version comparison sorts below the 0.166.0 release.
       See https://github.com/gohugoio/hugo/pull/15259.
     */ -}}
-    {{- $katexVersion := "0.16" -}}
+    {{- $katexLib = "katex-0.16" -}}
     {{- if ge hugo.Version "0.166.0-DEV" -}}
-      {{- $katexVersion = "0.18" -}}
+      {{- $katexLib = "katex-0.18" -}}
     {{- end -}}
-    {{- $katexBase = printf "https://cdn.jsdelivr.net/npm/katex@%s/dist" $katexVersion -}}
+    {{- $katexBase = (index (partial "utils/hugo-compat/site-data.html" .).hextra.vendor $katexLib).url -}}
   {{- end -}}
 {{- end -}}
 
@@ -48,7 +51,11 @@
 
 {{- /* CSS retrieval consolidated: get raw CSS from either local asset or remote, then process once */ -}}
 {{- $minSuffix := cond hugo.IsProduction ".min" "" -}}
-{{- if $isRemoteBase -}}
+{{- if $katexLib -}}
+  {{- with partial "utils/get-vendor.html" (dict "lib" $katexLib "file" (printf "katex%s.css" $minSuffix)) -}}
+    {{- $s.Set "katexCssValue" .Content -}}
+  {{- end -}}
+{{- else if $isRemoteBase -}}
   {{- $cssPath := cond (ne $katexCssAsset "") $katexCssAsset (printf "katex%s.css" $minSuffix) -}}
   {{- $katexCssUrl := urls.JoinPath $katexBase $cssPath -}}
   {{- with try (resources.GetRemote $katexCssUrl) -}}
