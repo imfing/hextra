@@ -13,13 +13,13 @@
           </div>
         {{ end }}
         <div class="hx:mt-4 hx:mb-16 hx:text-gray-500 hx:dark:text-gray-400 hx:text-sm hx:flex hx:items-center hx:flex-wrap hx:gap-y-2">
-          {{- with $date := .Date }}<span class="hx:mr-1">{{ partial "utils/format-date" $date }}</span>{{ end -}}
+          {{- with $date := .Date }}<span class="hx:me-1">{{ partial "utils/format-date" $date }}</span>{{ end -}}
           {{- $lazyLoading := site.Params.enableImageLazyLoading | default true -}}
           {{ if and .Date .Params.authors }}<span class="hx:mx-1">·</span>{{ end -}}
           {{- with $.Params.authors -}}
             {{- range $i, $author := . -}}
               {{- if reflect.IsMap $author -}}
-                {{- if and $i (not $author.image) }}<span class="hx:mr-1">,</span>{{ end -}}
+                {{- if and $i (not $author.image) }}<span class="hx:me-1">,</span>{{ end -}}
                 <a
                   {{ with $author.link }}href="{{ . }}" target="_blank"{{ end }}
                   class="hx:group hx:inline-flex hx:items-center hx:text-current hx:gap-x-1.5 hx:mx-1"
@@ -36,7 +36,7 @@
                   <div class="hx:group-hover:underline">{{ $author.name }}</div>
                 </a>
               {{- else -}}
-                {{- if $i }}<span class="hx:mr-1">,</span>{{ end -}}<span class="hx:mx-1">{{ $author }}</span>
+                {{- if $i }}<span class="hx:me-1">,</span>{{ end -}}<span class="hx:mx-1">{{ $author }}</span>
               {{- end -}}
             {{- end -}}
           {{- end -}}

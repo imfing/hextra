@@ -13,7 +13,7 @@
     title="{{ $changeTheme }}"
     data-state="closed"
     data-location="{{ $location }}"
-    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium {{ $class }} hx:grow"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-start hx:font-medium {{ $class }} hx:grow"
     type="button"
     aria-label="{{ $changeTheme }}"
     aria-expanded="false"
@@ -41,10 +41,10 @@
         aria-checked="true"
         tabindex="-1"
         data-item="light"
-        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ps-3 hx:pe-9 hx:text-start hx:w-full hx:bg-transparent hx:border-0"
       >
         {{ $light }}
-         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:end-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">
           {{- partial "utils/icon" (dict "name" "check" "attributes" "height=1em width=1em") -}}
          </span>
       </button>
@@ -56,10 +56,10 @@
         aria-checked="false"
         tabindex="-1"
         data-item="dark"
-        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ps-3 hx:pe-9 hx:text-start hx:w-full hx:bg-transparent hx:border-0"
       >
         {{ $dark }}
-         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:end-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">
           {{- partial "utils/icon" (dict "name" "check" "attributes" "height=1em width=1em") -}}
          </span>
       </button>
@@ -71,10 +71,10 @@
         aria-checked="false"
         tabindex="-1"
         data-item="system"
-        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ps-3 hx:pe-9 hx:text-start hx:w-full hx:bg-transparent hx:border-0"
       >
         {{ $system }}
-         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:end-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">
          {{- partial "utils/icon" (dict "name" "check" "attributes" "height=1em width=1em") -}}
          </span>
       </button>
