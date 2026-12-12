@@ -9,6 +9,7 @@
   <div class="hextra-code-filename not-prose" dir="auto">
     {{- $file_url := "" -}}
     {{- if $full_url -}}
+      {{- $filename = strings.TrimPrefix "/" $filename -}}
       {{- $file_url = $full_url -}}
     {{- else if $base_url -}}
       {{- $base_url = strings.TrimSuffix "/" $base_url -}}
