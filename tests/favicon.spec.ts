@@ -7,10 +7,11 @@ import { join } from "node:path";
 type SiteOptions = {
   staticFiles?: string[];
   content?: Record<string, string>;
+  partials?: Record<string, string>;
   environment?: string;
 };
 
-function createSite(config: string, { staticFiles = [], content = {} }: SiteOptions = {}) {
+function createSite(config: string, { staticFiles = [], content = {}, partials = {} }: SiteOptions = {}) {
   const siteDir = mkdtempSync(join(tmpdir(), "hextra-favicon-"));
   const themesDir = join(siteDir, "themes");
 
@@ -22,6 +23,10 @@ function createSite(config: string, { staticFiles = [], content = {} }: SiteOpti
   writeFileSync(join(siteDir, "hugo.yaml"), `title: Test\nbaseURL: https://example.org/base/\ntheme: hextra\n${config}`);
   for (const [file, body] of Object.entries({ "_index.md": "---\ntitle: Home\n---\n", ...content })) {
     writeFileSync(join(siteDir, "content", file), body);
+  }
+  for (const [file, body] of Object.entries(partials)) {
+    mkdirSync(join(siteDir, "layouts", "_partials"), { recursive: true });
+    writeFileSync(join(siteDir, "layouts", "_partials", file), body);
   }
   for (const file of staticFiles) {
     writeFileSync(join(siteDir, "static", file), "<svg xmlns='http://www.w3.org/2000/svg'/>");
@@ -130,8 +135,29 @@ test("each language links its own favicon and the shared core script holds none"
     // js/main.js is built once for every language, so it must read the dark variant from the page.
     const js = readFileSync(join(siteDir, "public", "js", "main.js"), "utf8");
     expect(js).toContain("faviconEl.dataset.darkHref");
-    expect(js).not.toMatch(/img\/(en|fa)|favicon-dark\.svg/);
+    expect(js).not.toMatch(/img\/(en|fa)/);
   } finally {
     rmSync(siteDir, { recursive: true, force: true });
   }
+});
+
+test("a favicons.html override without data-dark-href still switches to favicon-dark.svg", () => {
+  // The partial as it was before data-dark-href, which sites may have copied into their own layouts.
+  const partials = { "favicons.html": '<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" id="favicon-svg" />\n' };
+  const buildCoreScript = (staticFiles: string[]) => {
+    const siteDir = createSite("", { partials, staticFiles });
+    try {
+      runHugo(siteDir, ["--environment", "development"]);
+      expect(readFileSync(join(siteDir, "public", "index.html"), "utf8")).toContain('<link rel="icon" href="/base/favicon.svg" type="image/svg+xml" id="favicon-svg" />');
+      return readFileSync(join(siteDir, "public", "js", "main.js"), "utf8");
+    } finally {
+      rmSync(siteDir, { recursive: true, force: true });
+    }
+  };
+  const legacyCheck = (exists: boolean) => `"${exists}" === "true" && faviconEl.getAttribute("href") === '/base/favicon.svg'`;
+
+  const js = buildCoreScript(["favicon-dark.svg"]);
+  expect(js).toContain(legacyCheck(true));
+  expect(js).toContain("faviconEl.dataset.darkHref || (isLegacyFavicon && '/base/favicon-dark.svg')");
+  expect(buildCoreScript([])).toContain(legacyCheck(false));
 });
