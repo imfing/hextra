@@ -58,6 +58,18 @@ go 1.20
 go 1.20
 ```
 
+また、`full_url` 属性を使用すると、`base_url` と `filename` を組み合わせずにリンク先を直接指定できます。この属性は `filename` と併せて指定した場合にのみ有効で、両方が設定されている場合は `base_url` より優先されます:
+
+````markdown {filename="Markdown"}
+```go {full_url="https://github.com/imfing/hextra/blob/main/docs/hugo.work",filename="hugo.work"}
+go 1.20
+```
+````
+
+```go {full_url="https://github.com/imfing/hextra/blob/main/docs/hugo.work",filename="hugo.work"}
+go 1.20
+```
+
 ### 行番号
 
 行番号を表示するには、`linenos` 属性を `table` に設定し、必要に応じて `linenostart` で開始行番号を指定します:
