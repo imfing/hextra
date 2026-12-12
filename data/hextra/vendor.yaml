@@ -1,0 +1,80 @@
+# Third-party frontend resources loaded by the theme from its default CDNs.
+#
+# Each library is pinned to an exact version, and each file lists the SRI hash of
+# the file published in the npm package. Remote files are verified at build time
+# (see layouts/_partials/utils/get-vendor.html): the build fails if a CDN serves
+# different content.
+#
+# Site overrides of a library (params.<name>.base, js or css) are loaded as
+# configured and are not verified against this file.
+#
+# To update a library, change its version and recompute the hashes from the npm
+# package, for example:
+#   npm pack mermaid@12.4.1 && tar xzf mermaid-12.4.1.tgz
+#   echo "sha384-$(openssl dgst -sha384 -binary package/dist/mermaid.min.js | base64)"
+
+flexsearch:
+  version: 0.8.143
+  url: https://cdn.jsdelivr.net/npm/flexsearch@0.8.143/dist
+  files:
+    flexsearch.bundle.min.js: sha384-nF5zcLTw2AL8AtWrcOf95Tr1ccytTwZKXfUQfBWbuPcXydRoW1FIZCkjyrTrkC9W
+    flexsearch.bundle.debug.js: sha384-kKxlDRXAbUIW8tcG7Ro5bs5POm/cV6RBhQc3lon95BA2QW1FuXVGs8aCq9F7zz2T
+
+mermaid:
+  url: https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist
+  files:
+    mermaid.min.js: sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO
+    mermaid.js: sha384-jpLIy2GEOEKS9ouL1CXjmRFLkYTCVKpT0upQsybdr5aZDD7dLthXscs0/lBibbdj
+
+medium-zoom:
+  url: https://cdn.jsdelivr.net/npm/medium-zoom@1.1.2/dist
+  files:
+    medium-zoom.min.js: sha384-kRRREbu8lthVytGQVverh9PZPe8fRyg3vK2wO1w0kyeSqE7UfEdXhV/fWfaW/h3A
+    medium-zoom.js: sha384-7KxaJDzDYRpfOKTboMJI8g7qZvglV6FI/prS97or1Yqj/9DtTLVj5m6WHSxAQHRb
+
+# The KaTeX stylesheet must match the release line of Hugo's embedded KaTeX renderer.
+katex-0.16:
+  url: https://cdn.jsdelivr.net/npm/katex@0.16.47/dist
+  files:
+    katex.min.css: sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA
+    katex.css: sha384-FsctpQK6Kz7Abnm05HiTInCkJFJ/S3mO0wkJjR6W6sItNtJACfZ26GL/2AlEFnlm
+
+katex-0.18:
+  url: https://cdn.jsdelivr.net/npm/katex@0.18.11/dist
+  files:
+    katex.min.css: sha384-NJ/T2p1ROqNH3Yico+wdWm5Rv2rlinAOvV25Sw1zLOaxg8yLDPVv8GGAUccx50rh
+    katex.css: sha384-6RKMP8csO5CUpITeodLxqhhrio+EIJPzkaP+SWt6frqkquvoQtUK9hLaP0ZPo1hh
+
+mathjax:
+  url: https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5
+  files:
+    tex-chtml.js: sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4
+
+photoswipe:
+  url: https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist
+  files:
+    photoswipe.css: sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE
+    photoswipe-lightbox.esm.min.js: sha384-DiL6M/gG+wmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF/N6lrZi/
+    photoswipe-lightbox.esm.js: sha384-86pSJ/TRxUdwkiXX185f3r624mQzTgO6NNuCS29saO7N2QEbetUmRUVh3aLf2wNg
+    photoswipe.esm.min.js: sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8+oTJ7m3DfYEWX1fu1scuS4+s
+    photoswipe.esm.js: sha384-VdbDPauGJYraKfvwRvBvOj9QmY3HQdPFB5xwM+qadzrAwBP286XU5UVMcdqpBpnV
+
+swagger-ui:
+  url: https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0
+  files:
+    swagger-ui-bundle.js: sha384-fUpRgC19yPykTqzdrUbdAg8NTiu16NEKf9U12J+IJWCg8/1mEI8f2+PEIz60Wyd+
+    swagger-ui.css: sha384-z/AtSaOHGn5MJ5auAHXUypohywlIWLBZo1jeGmhdpVIbCnFhxAH92cwdV41oyINc
+
+asciinema-player:
+  url: https://cdn.jsdelivr.net/npm/asciinema-player@3.19.0/dist/bundle
+  files:
+    asciinema-player.min.js: sha384-qTBQdeRrowWuLIkBCroZZq9W/+FD0pN2NB9VTcRb+4N3PacAr77DxMj5acMuPtmQ
+    asciinema-player.js: sha384-68WJYuaO0iglnp7k4fSeoJgYKrG8sWPlj0x/Y3BNesXFet/EEFtEOgkRb9Xu17Jm
+    asciinema-player.css: sha384-Yn8PvH1/b3JcY3/foiDV8Uh+1CrHj//nlQEvCkWelMiyeP864lRMxx4ywG2RYNqj
+
+# Remote icon providers, pinned to exact package versions. Icons are fetched on
+# demand by name, so individual files are not hashed.
+icons:
+  lucide: https://unpkg.com/lucide-static@1.89.0/icons/%s.svg
+  tabler: https://unpkg.com/@tabler/icons@3.56.0/icons/outline/%s.svg
+  simple: https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/%s.svg

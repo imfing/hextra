@@ -32,13 +32,24 @@
     {{- end -}}
 
     {{- $bundleSuffix := cond hugo.IsProduction ".min" ".debug" -}}
+    {{- /* The pinned default version is verified against data/hextra/vendor.yaml; a custom version is not. */ -}}
+    {{- $useVerifiedCdn := false -}}
     {{- if $useDefaultCdn -}}
-      {{- $flexSearchVersion := site.Params.search.flexsearch.version | default "0.8.143" -}}
+      {{- $pinnedVersion := (partial "utils/hugo-compat/site-data.html" .).hextra.vendor.flexsearch.version -}}
+      {{- $flexSearchVersion := site.Params.search.flexsearch.version | default $pinnedVersion -}}
+      {{- $useVerifiedCdn = eq (string $flexSearchVersion) (string $pinnedVersion) -}}
       {{- $flexSearchBase = printf "https://cdn.jsdelivr.net/npm/flexsearch@%s/dist" $flexSearchVersion -}}
     {{- end -}}
 
     {{- $isRemoteBase := or (strings.HasPrefix $flexSearchBase "http://") (strings.HasPrefix $flexSearchBase "https://") -}}
-    {{- if $isRemoteBase -}}
+    {{- if $useVerifiedCdn -}}
+      {{- with partial "utils/get-vendor.html" (dict "lib" "flexsearch" "file" (printf "flexsearch.bundle%s.js" $bundleSuffix)) -}}
+        {{- with resources.Copy "js/flexsearch.js" . -}}
+          {{- $flexSearchJs := . | fingerprint -}}
+          <script defer src="{{ $flexSearchJs.RelPermalink }}" integrity="{{ $flexSearchJs.Data.Integrity }}" crossorigin="anonymous"></script>
+        {{- end -}}
+      {{- end -}}
+    {{- else if $isRemoteBase -}}
       {{- $jsPath := cond (ne $flexSearchJsAsset "") $flexSearchJsAsset (printf "flexsearch.bundle%s.js" $bundleSuffix) -}}
       {{- $flexSearchJsUrl := urls.JoinPath $flexSearchBase $jsPath -}}
       {{- with try (resources.GetRemote $flexSearchJsUrl) -}}

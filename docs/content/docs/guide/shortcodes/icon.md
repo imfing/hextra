@@ -56,12 +56,12 @@ Remote icons can be loaded on demand by using a provider prefix. Hextra supports
 | [Tabler Icons](https://tabler.io/icons)  | `{{</* icon "tabler:user" */>}}`  | {{< icon "tabler:user" >}}  |
 | [Simple Icons](https://simpleicons.org/) | `{{</* icon "simple:hugo" */>}}`  | {{< icon "simple:hugo" >}}  |
 
-Remote icons are fetched at build time. The default providers are pinned to major package versions and loaded from these CDN URLs:
+Remote icons are fetched at build time. The default providers are pinned to exact package versions and loaded from these CDN URLs:
 
 ```yaml
-lucide: "https://unpkg.com/lucide-static@1/icons/%s.svg"
-tabler: "https://unpkg.com/@tabler/icons@3/icons/outline/%s.svg"
-simple: "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/%s.svg"
+lucide: "https://unpkg.com/lucide-static@1.89.0/icons/%s.svg"
+tabler: "https://unpkg.com/@tabler/icons@3.56.0/icons/outline/%s.svg"
+simple: "https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/%s.svg"
 ```
 
 Remote icon names work anywhere Hextra accepts an icon name, including cards, tabs, badges, callouts, and navbar menu items.

@@ -30,7 +30,7 @@
 {{- end -}}
 
 {{- if $useDefaultCdn -}}
-  {{- $galleryBase = "https://cdn.jsdelivr.net/npm/photoswipe@5/dist" -}}
+  {{- $galleryBase = (partial "utils/hugo-compat/site-data.html" .).hextra.vendor.photoswipe.url -}}
 {{- end -}}
 
 {{- $isRemoteBase := or (strings.HasPrefix $galleryBase "http://") (strings.HasPrefix $galleryBase "https://") -}}
@@ -43,6 +43,13 @@
     {{- $galleryCssLink = printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" />" $css.RelPermalink $css.Data.Integrity -}}
   {{- else -}}
     {{- errorf "PhotoSwipe css asset not found at %q" $galleryCssAsset -}}
+  {{- end -}}
+{{- else if $useDefaultCdn -}}
+  {{- with partial "utils/get-vendor.html" (dict "lib" "photoswipe" "file" "photoswipe.css") -}}
+    {{- with resources.Copy "css/photoswipe.css" . -}}
+      {{- $css := . | fingerprint -}}
+      {{- $galleryCssLink = printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" />" $css.RelPermalink $css.Data.Integrity -}}
+    {{- end -}}
   {{- end -}}
 {{- else if $isRemoteBase -}}
   {{- $cssPath := cond (ne $galleryCssAsset "") $galleryCssAsset "photoswipe.css" -}}
@@ -71,7 +78,18 @@
 {{- $lightboxUrl := "" -}}
 {{- $coreUrl := "" -}}
 
-{{- if $isRemoteBase -}}
+{{- if $useDefaultCdn -}}
+  {{- with partial "utils/get-vendor.html" (dict "lib" "photoswipe" "file" (printf "photoswipe-lightbox.esm%s.js" $minSuffix)) -}}
+    {{- with resources.Copy (printf "js/photoswipe-lightbox.esm%s.js" $minSuffix) . -}}
+      {{- $lightboxUrl = (. | fingerprint).RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with partial "utils/get-vendor.html" (dict "lib" "photoswipe" "file" (printf "photoswipe.esm%s.js" $minSuffix)) -}}
+    {{- with resources.Copy (printf "js/photoswipe.esm%s.js" $minSuffix) . -}}
+      {{- $coreUrl = (. | fingerprint).RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if $isRemoteBase -}}
   {{- $lightboxPath := cond (ne $galleryLightboxJsAsset "") $galleryLightboxJsAsset (printf "photoswipe-lightbox.esm%s.js" $minSuffix) -}}
   {{- $corePath := cond (ne $galleryCoreJsAsset "") $galleryCoreJsAsset (printf "photoswipe.esm%s.js" $minSuffix) -}}
 

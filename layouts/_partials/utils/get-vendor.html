@@ -1,0 +1,38 @@
+{{- /*
+  Fetch a file of a third-party library from its pinned CDN URL in data/hextra/vendor.yaml,
+  and verify it against the SRI hash recorded there. The build fails if the file cannot be
+  retrieved or if its content does not match the expected hash.
+
+  @param {string} lib Library key in data/hextra/vendor.yaml.
+  @param {string} file File name listed under the library's files.
+
+  @returns {resource} The verified remote resource.
+
+  @example {{ $js := partial "utils/get-vendor.html" (dict "lib" "mermaid" "file" "mermaid.min.js") }}
+*/ -}}
+{{- $lib := index (partial "utils/hugo-compat/site-data.html" .).hextra.vendor .lib -}}
+{{- if not $lib -}}
+  {{- errorf "vendor library %q is not defined in data/hextra/vendor.yaml" .lib -}}
+{{- end -}}
+{{- $expected := index $lib.files .file -}}
+{{- if not $expected -}}
+  {{- errorf "vendor file %q of library %q has no integrity hash in data/hextra/vendor.yaml" .file .lib -}}
+{{- end -}}
+{{- $algo := index (split $expected "-") 0 -}}
+
+{{- $url := urls.JoinPath $lib.url .file -}}
+{{- $res := "" -}}
+{{- with try (resources.GetRemote $url) -}}
+  {{- with .Err -}}
+    {{- errorf "Could not retrieve %s. Reason: %s." $url . -}}
+  {{- else with .Value -}}
+    {{- $actual := (. | fingerprint $algo).Data.Integrity -}}
+    {{- if ne $actual $expected -}}
+      {{- errorf "Integrity check failed for %s: expected %s, got %s." $url $expected $actual -}}
+    {{- end -}}
+    {{- $res = . -}}
+  {{- else -}}
+    {{- errorf "Could not retrieve %s." $url -}}
+  {{- end -}}
+{{- end -}}
+{{- return $res -}}
