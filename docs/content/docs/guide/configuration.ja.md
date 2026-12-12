@@ -271,6 +271,8 @@ params:
 `path` を設定すると、Hextra はテーマの `favicon.ico`、`favicon.svg`、`favicon-16x16.png`、`favicon-32x32.png`、`favicon-dark.svg` の代わりに、このファイルとその `dark` バリアントのみをファビコンとしてリンクします。
 `apple-touch-icon.png` と `site.webmanifest` は引き続きリンクされるため、上記のように `static` フォルダで上書きしてください。
 
+言語ごとに `languages.<lang>.params` で `favicon.path` を設定しても、サイト全体の `favicon.dark` は引き継がれます。その言語にも `dark` を設定するか、空文字列（`dark: ''`）を指定してダークバリアントを無効にしてください。
+
 #### 追加フォーマット
 
 `favicon.ico` は一般的に古いブラウザ向けですが、最新のブラウザはスケーラビリティとファイルサイズの小ささが好まれる SVG ファビコンをサポートしています。

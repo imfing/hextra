@@ -307,6 +307,8 @@ If `dark` uses a different format from `path`, the `type` attribute is left out.
 When `path` is set, Hextra links only this file and its `dark` variant as the favicon, in place of the theme's `favicon.ico`, `favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png` and `favicon-dark.svg`.
 `apple-touch-icon.png` and `site.webmanifest` are still linked, so override them in your `static` folder as shown above.
 
+When a language sets its own `favicon.path` under `languages.<lang>.params`, it still inherits the site-level `favicon.dark`, so set `dark` for that language as well, or set it to an empty string (`dark: ''`) to turn off the dark variant.
+
 #### Additional Formats
 
 While `favicon.ico` is generally for older browsers, modern browsers support SVG favicons which are preferred for their scalability and small file size.

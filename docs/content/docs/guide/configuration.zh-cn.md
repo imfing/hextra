@@ -271,6 +271,8 @@ params:
 设置 `path` 后，Hextra 只会将此文件及其 `dark` 变体链接为网站图标，取代主题的 `favicon.ico`、`favicon.svg`、`favicon-16x16.png`、`favicon-32x32.png` 和 `favicon-dark.svg`。
 `apple-touch-icon.png` 和 `site.webmanifest` 仍会被链接，因此请按上文所述在 `static` 文件夹中覆盖它们。
 
+如果某个语言在 `languages.<lang>.params` 下设置了自己的 `favicon.path`，它仍会继承站点级的 `favicon.dark`，因此请同时为该语言设置 `dark`，或将其设为空字符串（`dark: ''`）以禁用暗色变体。
+
 #### 其他格式
 
 虽然 `favicon.ico` 通常用于旧版浏览器，现代浏览器支持 SVG 图标，因其可缩放性和小文件大小而更受青睐。
