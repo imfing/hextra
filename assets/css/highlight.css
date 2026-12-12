@@ -1,16 +1,35 @@
-/* Code syntax highlight */
-@import "./chroma/light.css";
-@import "./chroma/dark.css";
+/*
+  Code syntax highlight.
+  Token colors are not bundled here: they are generated at build time from
+  `markup.highlight.style` and loaded after this stylesheet
+  (see layouts/_partials/utils/hugo-compat/chroma-styles.html).
+*/
 
 .hextra-code-block {
   @apply hx:text-[.9em] hx:leading-5;
 
+  /*
+    Hextra's tint is layered over the highlight style's own background with
+    `background-image`, so it shows on every block whatever the style is.
+  */
+  --hextra-code-tint: color-mix(in srgb, var(--hx-color-primary-700) 5%, transparent);
+
   pre {
-    @apply hx:text-[.9em] hx:bg-primary-700/5 hx:overflow-x-auto hx:font-medium hx:subpixel-antialiased hx:dark:bg-primary-300/10 hx:contrast-more:border hx:contrast-more:border-primary-900/20 hx:contrast-more:contrast-150 hx:contrast-more:dark:border-primary-100/40;
+    background-image: linear-gradient(var(--hextra-code-tint), var(--hextra-code-tint));
+    @apply hx:text-[.9em] hx:overflow-x-auto hx:font-medium hx:subpixel-antialiased hx:contrast-more:border hx:contrast-more:border-primary-900/20 hx:contrast-more:contrast-150 hx:contrast-more:dark:border-primary-100/40;
+  }
+
+  .dark & {
+    --hextra-code-tint: color-mix(in srgb, var(--hx-color-primary-300) 10%, transparent);
   }
 
   .hextra-code-filename {
     @apply hx:absolute hx:top-0 hx:z-1 hx:w-full hx:truncate hx:rounded-t-xl hx:bg-primary-700/5 hx:py-2 hx:px-4 hx:text-xs hx:text-gray-700 hx:dark:bg-primary-300/10 hx:dark:text-gray-200;
+  }
+
+  /* Wrapper around the line-number table; carries the highlight style's background */
+  div.chroma {
+    @apply hx:rounded-xl;
   }
 
   .hextra-code-filename + pre:not(.lntable pre) {
@@ -35,11 +54,6 @@
       @apply hx:pt-4 hx:pb-4;
     }
   }
-  .ln,
-  .lnt:not(.hl > .lnt),
-  .hl:not(.line) {
-    @apply hx:pl-4 hx:pr-4 hx:min-w-[2.6rem] hx:text-neutral-600 hx:dark:text-neutral-300;
-  }
   .lntd {
     @apply hx:p-0 hx:align-top;
   }
@@ -48,6 +62,30 @@
   }
   /* LineHighlight */
   .hl {
-    @apply hx:block hx:w-full hx:bg-primary-800/10;
+    @apply hx:block hx:w-full;
+  }
+}
+
+/*
+  Line numbers and highlighted lines keep Hextra's colors and spacing whatever
+  the highlight style is: some styles (e.g. github-dark) make line numbers
+  unreadable on highlighted lines. `:root .highlight` lifts these rules above the generated
+  `.light .chroma …` / `.dark .chroma …` rules, which load after this stylesheet.
+*/
+:root .highlight .chroma {
+  .ln,
+  .lnt {
+    @apply hx:mr-0 hx:text-neutral-600 hx:dark:text-neutral-300;
+  }
+  .ln,
+  .lnt:not(.hl > .lnt),
+  .hl:not(.line) {
+    @apply hx:pl-4 hx:pr-4 hx:min-w-[2.6rem];
+  }
+  .hl > .lnt {
+    @apply hx:p-0;
+  }
+  .hl {
+    @apply hx:bg-primary-800/10;
   }
 }
