@@ -21,6 +21,8 @@
   let closeAnimationListener = null;
   let closeTimer = null;
   let collapseTimer = null;
+  let composing = false;
+  let lastQuery = null;
 
   document.addEventListener('DOMContentLoaded', init);
 
@@ -55,7 +57,17 @@
 
     document.addEventListener('keydown', handleGlobalKeyDown);
 
-    input.addEventListener('input', runSearch);
+    // Track IME composition ourselves instead of relying on `isComposing`.
+    // On commit, Chromium fires `input` (isComposing: true) before
+    // `compositionend`, while Firefox fires it after (isComposing: false).
+    input.addEventListener('compositionstart', () => { composing = true; });
+    input.addEventListener('compositionend', () => {
+      composing = false;
+      runSearch();
+    });
+    input.addEventListener('input', () => {
+      if (!composing) runSearch();
+    });
     dialog.addEventListener('keydown', handleDialogKeyDown);
 
     // Click on backdrop closes the dialog.
@@ -312,10 +324,13 @@
     selectOption(options[i], opts);
   }
 
-  async function runSearch(e) {
-    if (e && e.isComposing) return;
-
+  async function runSearch() {
     const query = input.value.trim();
+    // Firefox fires `input` after `compositionend` too; both carry the same
+    // query, so skip the second call.
+    if (query === lastQuery) return;
+    lastQuery = query;
+
     if (!query) {
       setActiveDescendant();
       if (statusEl) statusEl.textContent = '';
@@ -331,7 +346,10 @@
       }, 250);
       return;
     }
-    if (!window.hextraSearch) return;
+    if (!window.hextraSearch) {
+      lastQuery = null;
+      return;
+    }
     let results;
     try {
       results = await window.hextraSearch.search(query);
@@ -340,6 +358,8 @@
       // through to an empty render so the user sees feedback instead of stale
       // results.
       if (input.value.trim() !== query) return;
+      // Forget the query so the same one can be retried.
+      lastQuery = null;
       console.warn('[hextra-search]', err);
       results = [];
     }
