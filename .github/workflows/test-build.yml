@@ -24,6 +24,13 @@ jobs:
         # both covers each branch of the KaTeX CSS version selection in
         # layouts/_partials/scripts/katex.html.
         hugo-version: ["0.161.1", "0.172.2"]
+        # Hugo has a single edition from 0.170.0, and its macOS release no
+        # longer ships an "extended" asset.
+        include:
+          - hugo-version: "0.161.1"
+            hugo-extended: true
+          - hugo-version: "0.172.2"
+            hugo-extended: false
     env:
       # These specs build temporary Hugo sites and inspect the output files
       # directly, so no browser or web server is needed. Setting BASE_URL
@@ -51,7 +58,7 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: ${{ matrix.hugo-version }}
-          extended: true
+          extended: ${{ matrix.hugo-extended }}
 
       - name: Install dependencies
         run: npm ci
