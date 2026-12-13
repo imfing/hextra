@@ -20,10 +20,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        # 0.161.1 embeds KaTeX 0.16.x; 0.166.0 embeds KaTeX 0.18.x. Testing
+        # 0.161.1 embeds KaTeX 0.16.x; 0.166.0 and later embed KaTeX 0.18.x. Testing
         # both covers each branch of the KaTeX CSS version selection in
         # layouts/_partials/scripts/katex.html.
-        hugo-version: ["0.161.1", "0.166.0"]
+        hugo-version: ["0.161.1", "0.172.2"]
     env:
       # These specs build temporary Hugo sites and inspect the output files
       # directly, so no browser or web server is needed. Setting BASE_URL
