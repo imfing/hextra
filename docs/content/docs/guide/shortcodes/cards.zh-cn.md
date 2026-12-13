@@ -57,11 +57,14 @@ linkTitle: 卡片
 | `options`    | 配置Hugo的图片处理选项。    |
 | `imageStyle` | 用于填充图片标签的style属性。 |
 
-卡片支持三种类型的图片：
+`image`参数按以下顺序查找：
 
-1. 远程图片：在`image`参数中填写完整的URL。
-2. 静态图片：使用Hugo的`static/`目录下的相对路径。
-3. 处理后的图片：使用Hugo的`assets/`目录下的相对路径。
+1. 页面包图片：与页面的`index.md`放在一起的文件，例如`image="cover.jpg"`。由Hugo处理。
+2. 处理后的图片：Hugo的`assets/`目录下的路径，例如`assets/images/space.jpg`对应`image="images/space.jpg"`。由Hugo处理。
+3. 静态图片：Hugo的`static/`目录下的路径，**以`/`开头**，例如`static/images/card.jpg`对应`image="/images/card.jpg"`。按原样使用，并加上站点的基础路径。如果没有开头的`/`，浏览器会相对于当前页面查找图片，因此在首页以外的页面上会无法显示。
+4. 远程图片：完整的URL，例如`image="https://example.com/card.jpg"`。按原样使用。
+
+SVG图片不会被处理。请将其放在`static/`或页面包中。
 
 Hextra在构建时会自动检测是否需要图片处理，并应用`options`参数或默认设置（Resize，800x，质量80，WebP格式）。
 目前支持的`method`有：`Resize`、`Fit`、`Fill`和`Crop`。
