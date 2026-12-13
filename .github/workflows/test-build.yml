@@ -55,10 +55,27 @@ jobs:
           cache: npm
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: ${{ matrix.hugo-version }}
-          extended: ${{ matrix.hugo-extended }}
+        shell: bash
+        env:
+          HUGO_VERSION: ${{ matrix.hugo-version }}
+          HUGO_ASSET: ${{ matrix.hugo-extended && 'hugo_extended' || 'hugo' }}
+        run: |
+          base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${HUGO_ASSET}_${HUGO_VERSION}"
+          case "$RUNNER_OS" in
+            Linux)
+              curl -fsSL -o "$RUNNER_TEMP/hugo.deb" "${base}_linux-amd64.deb"
+              sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+              ;;
+            macOS)
+              curl -fsSL -o "$RUNNER_TEMP/hugo.pkg" "${base}_darwin-universal.pkg"
+              sudo installer -pkg "$RUNNER_TEMP/hugo.pkg" -target /
+              ;;
+            Windows)
+              curl -fsSL -o "$RUNNER_TEMP/hugo.zip" "${base}_windows-amd64.zip"
+              unzip -q "$RUNNER_TEMP/hugo.zip" -d "$RUNNER_TEMP/hugo"
+              echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+              ;;
+          esac
 
       - name: Install dependencies
         run: npm ci
