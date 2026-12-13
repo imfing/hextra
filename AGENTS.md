@@ -148,6 +148,15 @@ Tailwind CSS relies on `docs/hugo_stats.json` to know which HTML tags, classes, 
 - Translation files in `i18n/` directory (e.g., `en.yaml`, `fa.yaml`, `ja.yaml`, `zh-cn.yaml`)
 - Example supports English, Persian (RTL), Japanese, and Simplified Chinese
 
+### Docs Translations
+
+Pages under `docs/content/` exist in parallel language variants: `page.md` (English), `page.fa.md`, `page.ja.md`, and `page.zh-cn.md`. When adding or changing a docs page:
+
+- Apply the same change to every language variant of that page (content, examples, front matter such as `weight`, and links).
+- When adding a new page, create all language variants. If a proper translation isn't practical, copy the English content into the variant files.
+- Keep code blocks, shortcode usage, and configuration examples identical across variants; translate only the prose.
+- When adding UI strings to templates, add the key to every file in `i18n/`, using English as the fallback where no translation is available.
+
 ## Theme Development Guidelines
 
 ### Hugo Theme Conventions

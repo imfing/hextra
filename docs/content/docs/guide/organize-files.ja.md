@@ -67,6 +67,18 @@ cascade:
 
 上記の設定例により、`content/my-docs/` 内のコンテンツファイルはデフォルトでドキュメント（`docs` タイプ）として扱われます。
 
+サイト全体で `docs` レイアウトを使い、フラットなコンテンツ構成（`content/docs/` ディレクトリなし）にするには、ルートの `content/_index.md` で cascade を設定します。対象を `home`、`section`、`page` の種類に限定することで、`/tags/` などのタクソノミーページは独自のレイアウトを保ちます：
+
+```yaml {filename="content/_index.md"}
+---
+title: My Site
+cascade:
+  - target:
+      kind: "{home,section,page}"
+    type: docs
+---
+```
+
 ## サイドバーナビゲーション
 
 サイドバーナビゲーションは、コンテンツのアルファベット順に基づいて自動的に生成されます。サイドバーの順序を手動で設定するには、Markdown ファイルのフロントマターで `weight` パラメータを使用します。
