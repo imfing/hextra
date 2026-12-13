@@ -57,11 +57,14 @@ Additionally, the card supports adding image and processing through these parame
 | `options`    | Configures Hugo's image processing options.                         |
 | `imageStyle` | Used to fill the style attribute of the image tag.                  |
 
-Card supports three kinds of images:
+The `image` parameter is looked up in this order:
 
-1. Remote image: the full URL in the `image` parameter.
-2. Static image: use the relative path in Hugo's `static/` directory.
-3. Processed image: use the relative path in Hugo's `assets/` directory.
+1. Page bundle image: a file next to the page's `index.md`, such as `image="cover.jpg"`. It is processed by Hugo.
+2. Processed image: a path inside Hugo's `assets/` directory, such as `image="images/space.jpg"` for `assets/images/space.jpg`. It is processed by Hugo.
+3. Static image: a path inside Hugo's `static/` directory **with a leading `/`**, such as `image="/images/card.jpg"` for `static/images/card.jpg`. It is used as is, and the site's base path is added. Without the leading `/`, the browser looks for the image relative to the current page, so it breaks on pages below the home page.
+4. Remote image: the full URL, such as `image="https://example.com/card.jpg"`. It is used as is.
+
+SVG images are not processed. Put them in `static/` or in the page bundle.
 
 Hextra auto-detects if image processing is needed during build and applies the `options` parameter or default settings (Resize, 800x, Quality 80, WebP Format).
 It currently supports these `method`: `Resize`, `Fit`, `Fill` and `Crop`.
