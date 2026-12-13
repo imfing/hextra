@@ -24,13 +24,6 @@ jobs:
         # both covers each branch of the KaTeX CSS version selection in
         # layouts/_partials/scripts/katex.html.
         hugo-version: ["0.161.1", "0.172.2"]
-        # Hugo has a single edition from 0.170.0, and its macOS release no
-        # longer ships an "extended" asset.
-        include:
-          - hugo-version: "0.161.1"
-            hugo-extended: true
-          - hugo-version: "0.172.2"
-            hugo-extended: false
     env:
       # These specs build temporary Hugo sites and inspect the output files
       # directly, so no browser or web server is needed. Setting BASE_URL
@@ -56,26 +49,7 @@ jobs:
 
       - name: Setup Hugo
         shell: bash
-        env:
-          HUGO_VERSION: ${{ matrix.hugo-version }}
-          HUGO_ASSET: ${{ matrix.hugo-extended && 'hugo_extended' || 'hugo' }}
-        run: |
-          base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${HUGO_ASSET}_${HUGO_VERSION}"
-          case "$RUNNER_OS" in
-            Linux)
-              curl -fsSL -o "$RUNNER_TEMP/hugo.deb" "${base}_linux-amd64.deb"
-              sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
-              ;;
-            macOS)
-              curl -fsSL -o "$RUNNER_TEMP/hugo.pkg" "${base}_darwin-universal.pkg"
-              sudo installer -pkg "$RUNNER_TEMP/hugo.pkg" -target /
-              ;;
-            Windows)
-              curl -fsSL -o "$RUNNER_TEMP/hugo.zip" "${base}_windows-amd64.zip"
-              7z x -y -o"$RUNNER_TEMP/hugo" "$RUNNER_TEMP/hugo.zip" > /dev/null
-              echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
-              ;;
-          esac
+        run: .github/scripts/setup-hugo.sh "${{ matrix.hugo-version }}"
 
       - name: Install dependencies
         run: npm ci
