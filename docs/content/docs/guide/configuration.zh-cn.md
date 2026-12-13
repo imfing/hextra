@@ -253,6 +253,26 @@ copyright: "© 2024 你的文本内容"
 
 暗色模式图标切换在所有现代浏览器中都有效，包括 Firefox，提供与网站主题一致的无缝体验。
 
+#### 自定义图标文件
+
+要使用其他格式（如 PNG、ICO 或 WebP）或其他文件名的图标，请在 `params.favicon` 下设置其路径：
+
+```yaml {filename="hugo.yaml"}
+params:
+  favicon:
+    path: images/favicon.png
+    # 可选：系统为暗色模式时使用
+    dark: images/favicon-dark.png
+```
+
+路径相对于 `static` 文件夹（不带前导斜杠），也可以是完整的 URL。图标链接的 `type` 属性根据文件扩展名（`avif`、`gif`、`ico`、`jpg`、`jpeg`、`png`、`svg`、`webp`）推断。
+如果 `dark` 与 `path` 的格式不同，则省略 `type` 属性。
+
+设置 `path` 后，Hextra 只会将此文件及其 `dark` 变体链接为网站图标，取代主题的 `favicon.ico`、`favicon.svg`、`favicon-16x16.png`、`favicon-32x32.png` 和 `favicon-dark.svg`。
+`apple-touch-icon.png` 和 `site.webmanifest` 仍会被链接，因此请按上文所述在 `static` 文件夹中覆盖它们。
+
+如果某个语言在 `languages.<lang>.params` 下设置了自己的 `favicon.path`，它仍会继承站点级的 `favicon.dark`，因此请同时为该语言设置 `dark`，或将其设为空字符串（`dark: ''`）以禁用暗色变体。
+
 #### 其他格式
 
 虽然 `favicon.ico` 通常用于旧版浏览器，现代浏览器支持 SVG 图标，因其可缩放性和小文件大小而更受青睐。

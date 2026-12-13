@@ -8,3 +8,7 @@ layouts/_shortcodes/hextra/hero-button.html
 layouts/_shortcodes/hextra/hero-headline.html
 layouts/_shortcodes/hextra/hero-section.html
 layouts/_shortcodes/hextra/hero-subtitle.html
+
+# The plugin indents the links inside if/else blocks, which adds leading
+# whitespace to every favicon line of the unminified page head.
+layouts/_partials/favicons.html
