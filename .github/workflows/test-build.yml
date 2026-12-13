@@ -72,7 +72,7 @@ jobs:
               ;;
             Windows)
               curl -fsSL -o "$RUNNER_TEMP/hugo.zip" "${base}_windows-amd64.zip"
-              unzip -q "$RUNNER_TEMP/hugo.zip" -d "$RUNNER_TEMP/hugo"
+              7z x -y -o"$RUNNER_TEMP/hugo" "$RUNNER_TEMP/hugo.zip" > /dev/null
               echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
               ;;
           esac
