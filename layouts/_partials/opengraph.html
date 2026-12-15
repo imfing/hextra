@@ -4,7 +4,7 @@
 <meta
   property="og:description"
   content="{{- with .Description -}}
-    {{ . | replaceRE `\s*[\r\n]\s*` ` ` | strings.TrimSpace }}
+    {{ . | replaceRE `\s+` ` ` | strings.TrimSpace }}
   {{- else -}}
     {{- if .IsPage -}}
       {{ .Summary | plainify | htmlUnescape | replaceRE `\s+` ` ` | strings.TrimSpace }}
