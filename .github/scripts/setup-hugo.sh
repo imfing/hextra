@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs Hugo from its GitHub release on a GitHub Actions runner.
-# Usage: setup-hugo.sh <version>, for example: setup-hugo.sh 0.172.2
+# Usage: setup-hugo.sh <version>, for example: setup-hugo.sh 0.172.3
 set -euo pipefail
 
 version="${1:?usage: setup-hugo.sh <version>}"
