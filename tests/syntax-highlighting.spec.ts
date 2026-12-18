@@ -5,7 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 // Keyword colors of the GitHub styles that Hextra bundles as a fallback.
-const GITHUB_LIGHT_KEYWORD = "#cf222e";
+// The light one is Hextra's darker replacement for github's #cf222e.
+const GITHUB_LIGHT_KEYWORD = "#b91c28";
 const GITHUB_DARK_KEYWORD = "#ff7b72";
 
 // css.ChromaStyles, which Hextra uses to generate the styles, is new in Hugo v0.165.0.
@@ -119,6 +120,34 @@ test("a style without a light/dark counterpart is used in its own mode only", ()
   for (const css of [dracula, vs]) {
     expect(css).not.toMatch(/(?<!\.(?:light|dark) )\.chroma\{[^}]*background-color/);
   }
+});
+
+test("the default light style keeps low-contrast tokens at WCAG AA contrast", () => {
+  test.skip(!supportsChromaStyles(), "requires Hugo >= 0.165.0");
+  const css = buildSite();
+
+  // github's #6a737d (e.g. Python `self`) is below 4.5:1 on the tinted code background.
+  expect(css).not.toContain("#6a737d");
+  expect(css).toMatch(/\.light \.chroma \.bp\{color:#57606a/);
+
+  // github's #cf222e keyword red is below 4.5:1 on highlighted lines.
+  expect(css).not.toContain("#cf222e");
+  expect(css).toMatch(new RegExp(`\\.light \\.chroma \\.k\\{color:${GITHUB_LIGHT_KEYWORD}`));
+});
+
+test("syntax highlighting applies without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/docs/guide/syntax-highlighting/");
+
+  // The mode-scoped styles need the `light` class that the head script would otherwise set.
+  await expect(page.locator("html")).toHaveClass(/(^|\s)light(\s|$)/);
+  const code = page.locator(".chroma code").first();
+  const textColor = await code.evaluate((el) => getComputedStyle(el).color);
+  const tokenColors = await code.locator("span[class]:not(.line):not(.cl)").evaluateAll((els) => els.map((el) => getComputedStyle(el).color));
+  expect(tokenColors.some((color) => color !== textColor)).toBe(true);
+
+  await context.close();
 });
 
 test("an unknown style fails the build", () => {

@@ -66,31 +66,31 @@
 }
 /* Keyword */
 .light .chroma .k {
-  color: #cf222e;
+  color: #b91c28;
 }
 /* KeywordConstant */
 .light .chroma .kc {
-  color: #cf222e;
+  color: #b91c28;
 }
 /* KeywordDeclaration */
 .light .chroma .kd {
-  color: #cf222e;
+  color: #b91c28;
 }
 /* KeywordNamespace */
 .light .chroma .kn {
-  color: #cf222e;
+  color: #b91c28;
 }
 /* KeywordPseudo */
 .light .chroma .kp {
-  color: #cf222e;
+  color: #b91c28;
 }
 /* KeywordReserved */
 .light .chroma .kr {
-  color: #cf222e;
+  color: #b91c28;
 }
 /* KeywordType */
 .light .chroma .kt {
-  color: #cf222e;
+  color: #b91c28;
 }
 /* NameAttribute */
 .light .chroma .na {
@@ -135,7 +135,7 @@
 }
 /* NameBuiltinPseudo */
 .light .chroma .bp {
-  color: #6a737d;
+  color: #57606a;
 }
 /* NameVariable */
 .light .chroma .nv {

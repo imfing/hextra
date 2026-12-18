@@ -19,6 +19,11 @@
   An unknown style name still fails the build with Hugo's own error, raised by
   the unguarded call that reads the configured style.
 
+  Two colors of the light github style are below the WCAG AA 4.5:1 contrast
+  ratio on Hextra's tinted code background and are swapped for darker ones:
+  the gray of `self` and similar tokens (#6a737d, on any line) for the gray that
+  style uses for comments, and the keyword red (#cf222e, on highlighted lines).
+
   Keep the bundled GitHub fallback so Hextra can continue supporting Hugo >= 0.146.0.
 */}}
 {{- $styles := slice -}}
@@ -32,11 +37,20 @@
   {{- range slice "light" "dark" -}}
     {{- $opts := merge $base (dict "mode" . "modeSelector" true "targetPath" (printf "css/chroma-%s.css" .)) -}}
     {{- with try (css.ChromaStyles $opts) -}}
+      {{- $style := .Value -}}
       {{- if .Err -}}
-        {{- $styles = $styles | append (css.ChromaStyles (merge $opts (dict "style" "github"))) -}}
-      {{- else -}}
-        {{- $styles = $styles | append .Value -}}
+        {{- $style = css.ChromaStyles (merge $opts (dict "style" "github")) -}}
       {{- end -}}
+      {{- if eq $opts.mode "light" -}}
+        {{- $css := $style.Content -}}
+        {{- range $from, $to := dict "#6a737d" "#57606a" "#cf222e" "#b91c28" -}}
+          {{- $css = replace $css $from $to -}}
+        {{- end -}}
+        {{- if ne $css $style.Content -}}
+          {{- $style = $css | resources.FromString $opts.targetPath -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $styles = $styles | append $style -}}
     {{- end -}}
   {{- end -}}
 {{- else -}}
