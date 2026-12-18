@@ -7,3 +7,6 @@ resources/
 # Playwright
 playwright-report/
 test-results/
+
+# Hugo binaries downloaded by build.sh
+.cache/
