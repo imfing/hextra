@@ -4,7 +4,7 @@
   "name" "Asciinema"
   "key" "asciinema"
   "params" site.Params.asciinema
-  "cdn" "https://cdn.jsdelivr.net/npm/asciinema-player@3/dist/bundle"
+  "vendor" "asciinema-player"
   "js" (printf "asciinema-player%s.js" (cond hugo.IsProduction ".min" ""))
   "css" "asciinema-player.css"
   )

@@ -17,16 +17,18 @@
   {{- $useDefaultCdn = false -}}
 {{- end -}}
 
-{{- /* Set default CDN base if needed */ -}}
-{{- if $useDefaultCdn -}}
-  {{- $mermaidBase = "https://cdn.jsdelivr.net/npm/mermaid@latest/dist" -}}
-{{- end -}}
-
 {{- $isRemoteBase := or (strings.HasPrefix $mermaidBase "http://") (strings.HasPrefix $mermaidBase "https://") -}}
 {{- $minSuffix := cond hugo.IsProduction ".min" "" -}}
 
-{{- /* JS retrieval: get raw JS from either local asset or remote, then process */ -}}
-{{- if $isRemoteBase -}}
+{{- /* JS retrieval: get raw JS from the pinned default CDN, a remote base or a local asset, then process */ -}}
+{{- if $useDefaultCdn -}}
+  {{- with partial "utils/get-vendor.html" (dict "lib" "mermaid" "file" (printf "mermaid%s.js" $minSuffix)) -}}
+    {{- with resources.Copy (printf "js/mermaid%s.js" $minSuffix) . -}}
+      {{- $mermaidJs := . | fingerprint -}}
+      <script defer src="{{ $mermaidJs.RelPermalink }}" integrity="{{ $mermaidJs.Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- end -}}
+  {{- end -}}
+{{- else if $isRemoteBase -}}
   {{- $jsPath := cond (ne $mermaidJsAsset "") $mermaidJsAsset (printf "mermaid%s.js" $minSuffix) -}}
   {{- $mermaidJsUrl := urls.JoinPath $mermaidBase $jsPath -}}
   {{- with try (resources.GetRemote $mermaidJsUrl) -}}
