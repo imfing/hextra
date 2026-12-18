@@ -56,12 +56,12 @@ your-icon: <svg>your icon svg content</svg>
 | [Tabler Icons](https://tabler.io/icons)  | `{{</* icon "tabler:user" */>}}`  | {{< icon "tabler:user" >}}  |
 | [Simple Icons](https://simpleicons.org/) | `{{</* icon "simple:hugo" */>}}`  | {{< icon "simple:hugo" >}}  |
 
-リモートアイコンはビルド時に取得されます。デフォルトのプロバイダーはメジャーバージョンに固定され、以下の CDN URL から読み込まれます:
+リモートアイコンはビルド時に取得されます。デフォルトのプロバイダーは正確なパッケージバージョンに固定され、以下の CDN URL から読み込まれます:
 
 ```yaml
-lucide: "https://unpkg.com/lucide-static@1/icons/%s.svg"
-tabler: "https://unpkg.com/@tabler/icons@3/icons/outline/%s.svg"
-simple: "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/%s.svg"
+lucide: "https://unpkg.com/lucide-static@1.89.0/icons/%s.svg"
+tabler: "https://unpkg.com/@tabler/icons@3.56.0/icons/outline/%s.svg"
+simple: "https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/%s.svg"
 ```
 
 リモートアイコン名は、カード、タブ、バッジ、コールアウト、ナビゲーションバーメニュー項目など、Hextra がアイコン名を受け付ける場所ならどこでも使用できます。

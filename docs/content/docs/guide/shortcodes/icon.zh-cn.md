@@ -56,12 +56,12 @@ your-icon: <svg>您的图标 SVG 内容</svg>
 | [Tabler Icons](https://tabler.io/icons)  | `{{</* icon "tabler:user" */>}}`  | {{< icon "tabler:user" >}}  |
 | [Simple Icons](https://simpleicons.org/) | `{{</* icon "simple:hugo" */>}}`  | {{< icon "simple:hugo" >}}  |
 
-远程图标会在构建时获取。默认提供商固定到主版本，并从以下 CDN URL 加载：
+远程图标会在构建时获取。默认提供商固定到确切的包版本，并从以下 CDN URL 加载：
 
 ```yaml
-lucide: "https://unpkg.com/lucide-static@1/icons/%s.svg"
-tabler: "https://unpkg.com/@tabler/icons@3/icons/outline/%s.svg"
-simple: "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/%s.svg"
+lucide: "https://unpkg.com/lucide-static@1.89.0/icons/%s.svg"
+tabler: "https://unpkg.com/@tabler/icons@3.56.0/icons/outline/%s.svg"
+simple: "https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/%s.svg"
 ```
 
 远程图标名称可用于 Hextra 中任何接受图标名称的位置，包括卡片、标签页、徽章、提示框和导航栏菜单项。
