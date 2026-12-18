@@ -123,9 +123,10 @@ markup:
 
 Chroma styles come in light and dark variants (for example, `github` and `github-dark`, or `gruvbox` and `gruvbox-light`).
 Hextra uses the light variant in light mode and the dark variant in dark mode, whichever of the two you set.
+A style without a counterpart (for example, `dracula`) is used in its own mode only, and `github` is used in the other one.
 
 {{< callout type="info" >}}
-If `markup.highlight.style` is not set, Hugo uses its default style, `monokai`.
+If `markup.highlight.style` is not set, Hextra uses `github`. Hugo's own default, `monokai`, is treated as not set; use `monokailight` to get the Monokai light and dark pair.
 Line numbers and highlighted lines always use Hextra's own colors so they stay readable with any style.
 {{< /callout >}}
 

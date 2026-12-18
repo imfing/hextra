@@ -5,13 +5,39 @@
   under the `light` / `dark` class that Hextra sets on the root element, so rules
   from one mode never leak into the other.
 
+  Hugo's own default style is monokai, and a template cannot tell an unset
+  `markup.highlight.style` from an explicit `monokai`. Either way Hextra uses
+  github instead, so sites that never set a style keep the GitHub look. Set
+  `monokailight` to get the Monokai light/dark pair.
+
+  Most styles (e.g. dracula, nord) have no light/dark counterpart, and
+  css.ChromaStyles fails when asked for the missing mode. Such a style is used
+  in its own mode only, and github covers the other one: Hextra's code block
+  chrome and default text color follow the page mode, so a dark style would be
+  unreadable on a light page and vice versa.
+
+  An unknown style name still fails the build with Hugo's own error, raised by
+  the unguarded call that reads the configured style.
+
   Keep the bundled GitHub fallback so Hextra can continue supporting Hugo >= 0.146.0.
 */}}
 {{- $styles := slice -}}
 {{- if ge (hugo.Version) "0.165.0" -}}
+  {{- $base := dict -}}
+  {{- $configured := css.ChromaStyles (dict "targetPath" "css/chroma-configured.css") -}}
+  {{- $hugoDefault := css.ChromaStyles (dict "style" "monokai" "targetPath" "css/chroma-hugo-default.css") -}}
+  {{- if eq $configured.Content $hugoDefault.Content -}}
+    {{- $base = dict "style" "github" -}}
+  {{- end -}}
   {{- range slice "light" "dark" -}}
-    {{- $opts := dict "mode" . "modeSelector" true "targetPath" (printf "css/chroma-%s.css" .) -}}
-    {{- $styles = $styles | append (css.ChromaStyles $opts) -}}
+    {{- $opts := merge $base (dict "mode" . "modeSelector" true "targetPath" (printf "css/chroma-%s.css" .)) -}}
+    {{- with try (css.ChromaStyles $opts) -}}
+      {{- if .Err -}}
+        {{- $styles = $styles | append (css.ChromaStyles (merge $opts (dict "style" "github"))) -}}
+      {{- else -}}
+        {{- $styles = $styles | append .Value -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- else -}}
   {{- $styles = slice (resources.Get "css/chroma/light.css") (resources.Get "css/chroma/dark.css") -}}

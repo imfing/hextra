@@ -16,7 +16,7 @@ function supportsChromaStyles(): boolean {
   return major > 0 || minor >= 165;
 }
 
-function buildSite(style: string): string {
+function buildSite(style?: string): string {
   const siteDir = mkdtempSync(join(tmpdir(), "hextra-highlight-"));
   const contentDir = join(siteDir, "content");
   const publishDir = join(siteDir, "public");
@@ -35,8 +35,7 @@ theme: hextra
 markup:
   highlight:
     noClasses: false
-    style: ${style}
-`
+${style ? `    style: ${style}\n` : ""}`
     );
     writeFileSync(
       join(contentDir, "_index.md"),
@@ -81,6 +80,51 @@ test("syntax highlighting follows markup.highlight.style in light and dark mode"
   // No bundled GitHub token colors may mix with the configured style.
   expect(css).not.toContain(GITHUB_LIGHT_KEYWORD);
   expect(css).not.toContain(GITHUB_DARK_KEYWORD);
+});
+
+// Hugo's default style is monokai, and templates cannot tell it apart from an unset style.
+for (const style of [undefined, "monokai"]) {
+  test(`${style ?? "an unset style"} defaults to the GitHub styles`, () => {
+    test.skip(!supportsChromaStyles(), "requires Hugo >= 0.165.0");
+    const css = buildSite(style);
+
+    expect(css).toMatch(/\.light \.chroma\{[^}]*background-color:#f7f7f7/);
+    expect(css).toMatch(/\.dark \.chroma\{[^}]*background-color:#0d1117/);
+    expect(css).not.toContain("#272822");
+  });
+}
+
+test("monokailight selects the Monokai light and dark pair", () => {
+  test.skip(!supportsChromaStyles(), "requires Hugo >= 0.165.0");
+  const css = buildSite("monokailight");
+
+  expect(css).toMatch(/\.light \.chroma\{[^}]*background-color:#fafafa/);
+  expect(css).toMatch(/\.dark \.chroma\{[^}]*background-color:#272822/);
+});
+
+test("a style without a light/dark counterpart is used in its own mode only", () => {
+  test.skip(!supportsChromaStyles(), "requires Hugo >= 0.165.0");
+  // dracula is a dark style with no light counterpart; css.ChromaStyles fails when asked for its light mode.
+  const dracula = buildSite("dracula");
+  expect(dracula).toMatch(/\.dark \.chroma\{[^}]*background-color:#282a36/);
+  expect(dracula).toMatch(/\.light \.chroma\{[^}]*background-color:#f7f7f7/);
+  expect(dracula).not.toContain(GITHUB_DARK_KEYWORD);
+
+  // vs is a light style with no dark counterpart.
+  const vs = buildSite("vs");
+  expect(vs).toMatch(/\.light \.chroma\{[^}]*background-color:#fff/);
+  expect(vs).toMatch(/\.dark \.chroma\{[^}]*background-color:#0d1117/);
+
+  // Nothing may apply outside its mode.
+  for (const css of [dracula, vs]) {
+    expect(css).not.toMatch(/(?<!\.(?:light|dark) )\.chroma\{[^}]*background-color/);
+  }
+});
+
+test("an unknown style fails the build", () => {
+  test.skip(!supportsChromaStyles(), "requires Hugo >= 0.165.0");
+
+  expect(() => buildSite("not-a-style")).toThrow(/invalid style: not-a-style/);
 });
 
 test("precompiled main.css does not bundle syntax highlighting token colors", () => {
