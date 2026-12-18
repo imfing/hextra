@@ -46,7 +46,7 @@ A shortcode to create a callout.
   {{- $icon = $style.icon -}}
 {{- end -}}
 
-{{- $content := .InnerDeindent | markdownify -}}
+{{- $content := .InnerDeindent | .Page.RenderString -}}
 
 {{- partial "shortcodes/callout.html" (dict
   "content" $content
