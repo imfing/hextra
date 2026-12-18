@@ -36,4 +36,4 @@ Create a tabbed interface with the given items.
   {{- $tabs = $temp -}}
 {{- end -}}
 
-{{- partial "shortcodes/tabs" (dict "tabs" $tabs "enableSync" $enableSync "id" .Ordinal) -}}
+{{- partial "shortcodes/tabs" (dict "tabs" $tabs "enableSync" $enableSync "id" .Ordinal "page" .Page) -}}
