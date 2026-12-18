@@ -3,7 +3,7 @@
   "features": {
     "ghcr.io/devcontainers/features/hugo:1": {
       "extended": true,
-      "version": "0.172.3"
+      "version": "0.172.4"
     },
     "ghcr.io/devcontainers/features/node:1": {}
   },
