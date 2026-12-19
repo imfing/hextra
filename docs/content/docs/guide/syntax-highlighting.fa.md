@@ -58,6 +58,18 @@ go 1.20
 go 1.20
 ```
 
+همچنین می‌توانید از ویژگی `full_url` استفاده کنید تا مقصد دقیق پیوند را مستقیماً و بدون ترکیب `base_url` و `filename` مشخص کنید. این ویژگی فقط همراه با `filename` اثر دارد و اگر هر دو تنظیم شده باشند، بر `base_url` اولویت دارد:
+
+````markdown {filename="Markdown"}
+```go {full_url="https://github.com/imfing/hextra/blob/main/docs/hugo.work",filename="hugo.work"}
+go 1.20
+```
+````
+
+```go {full_url="https://github.com/imfing/hextra/blob/main/docs/hugo.work",filename="hugo.work"}
+go 1.20
+```
+
 ### شماره خطوط
 
 برای تنظیم شماره خطوط، ویژگی `linenos` را به `table` تنظیم کنید و اختیاریاً `linenostart` را به شماره خط شروع تنظیم کنید:
