@@ -33,15 +33,15 @@
 }
 
 .hextra-alert-icon {
-  @apply hx:inline-block hx:shrink-0 hx:align-middle hx:mr-2;
+  @apply hx:inline-block hx:shrink-0 hx:align-middle hx:me-2;
 }
 
 .hextra-alert-toggle {
-  @apply hx:flex hx:w-full hx:cursor-pointer hx:items-center hx:gap-3 hx:text-left hx:font-medium hx:hextra-focus-visible-inset;
+  @apply hx:flex hx:w-full hx:cursor-pointer hx:items-center hx:gap-3 hx:text-start hx:font-medium hx:hextra-focus-visible-inset;
 }
 
 .hextra-alert-chevron {
-  @apply hx:ltr:ml-auto hx:rtl:mr-auto hx:h-4.5 hx:min-w-4.5 hx:shrink-0 hx:rounded-xs hx:p-0.5;
+  @apply hx:ms-auto hx:h-4.5 hx:min-w-4.5 hx:shrink-0 hx:rounded-xs hx:p-0.5;
 }
 
 .hextra-alert-chevron > path {
