@@ -57,11 +57,14 @@ linkTitle: カード
 | `options`    | Hugoの画像処理オプションを設定します。      |
 | `imageStyle` | 画像タグのスタイル属性を入力するために使用されます。 |
 
-カードは3種類の画像をサポートします:
+`image`パラメータは次の順で検索されます:
 
-1. リモート画像: `image`パラメータに完全なURLを指定。
-2. 静的画像: Hugoの`static/`ディレクトリ内の相対パスを使用。
-3. 処理済み画像: Hugoの`assets/`ディレクトリ内の相対パスを使用。
+1. ページバンドルの画像: ページの`index.md`と同じ場所にあるファイル。例: `image="cover.jpg"`。Hugoで処理されます。
+2. 処理済み画像: Hugoの`assets/`ディレクトリ内のパス。例: `assets/images/space.jpg`なら`image="images/space.jpg"`。Hugoで処理されます。
+3. 静的画像: Hugoの`static/`ディレクトリ内のパスに**先頭の`/`を付けて**指定。例: `static/images/card.jpg`なら`image="/images/card.jpg"`。そのまま使われ、サイトのベースパスが付加されます。先頭の`/`がないと、ブラウザは現在のページからの相対パスで画像を探すため、ホームページ以外のページでは表示されません。
+4. リモート画像: 完全なURL。例: `image="https://example.com/card.jpg"`。そのまま使われます。
+
+SVG画像は処理されません。`static/`またはページバンドルに置いてください。
 
 Hextraはビルド時に画像処理が必要か自動検出し、`options`パラメータまたはデフォルト設定（Resize、800x、品質80、WebP形式）を適用します。
 現在サポートされている`method`: `Resize`、`Fit`、`Fill`、`Crop`。
