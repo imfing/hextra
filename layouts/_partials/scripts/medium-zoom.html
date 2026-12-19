@@ -17,16 +17,18 @@
   {{- $useDefaultCdn = false -}}
 {{- end -}}
 
-{{- /* Set default CDN base if needed */ -}}
-{{- if $useDefaultCdn -}}
-  {{- $zoomBase = "https://cdn.jsdelivr.net/npm/medium-zoom@latest/dist" -}}
-{{- end -}}
-
 {{- $isRemoteBase := or (strings.HasPrefix $zoomBase "http://") (strings.HasPrefix $zoomBase "https://") -}}
 {{- $minSuffix := cond hugo.IsProduction ".min" "" -}}
 
-{{- /* JS retrieval: get raw JS from either local asset or remote, then process */ -}}
-{{- if $isRemoteBase -}}
+{{- /* JS retrieval: get raw JS from the pinned default CDN, a remote base or a local asset, then process */ -}}
+{{- if $useDefaultCdn -}}
+  {{- with partial "utils/get-vendor.html" (dict "lib" "medium-zoom" "file" (printf "medium-zoom%s.js" $minSuffix)) -}}
+    {{- with resources.Copy (printf "js/medium-zoom%s.js" $minSuffix) . -}}
+      {{- $zoomJs := . | fingerprint -}}
+      <script defer src="{{ $zoomJs.RelPermalink }}" integrity="{{ $zoomJs.Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- end -}}
+  {{- end -}}
+{{- else if $isRemoteBase -}}
   {{- $jsPath := cond (ne $zoomJsAsset "") $zoomJsAsset (printf "medium-zoom%s.js" $minSuffix) -}}
   {{- $zoomJsUrl := urls.JoinPath $zoomBase $jsPath -}}
   {{- with try (resources.GetRemote $zoomJsUrl) -}}

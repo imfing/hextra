@@ -209,13 +209,10 @@ Hextra متغیرهای CSS را برای سفارشی‌سازی عرض صفح�
 
 #### هایلایت سینتکس
 
-لیست تم‌های هایلایت سینتکس موجود در [گالری استایل‌های Chroma](https://xyproto.github.io/splash/docs/all.html) قابل مشاهده است. برگه استایل را می‌توان با دستور زیر تولید کرد:
+The syntax highlighting theme is set with `markup.highlight.style` in the site configuration. Hextra generates the stylesheet for both light and dark mode at build time.
+See [Syntax Highlighting](../../guide/syntax-highlighting#theme) for details, and the [Chroma Styles Gallery](https://xyproto.github.io/splash/docs/all.html) for the list of available styles.
 
-```shell
-hugo gen chromastyles --style=github
-```
-
-برای بازنویسی تم پیش‌فرض هایلایت سینتکس، می‌توانیم استایل‌های تولید شده را به فایل CSS سفارشی اضافه کنیم.
+Rules in `assets/css/custom.css` are loaded after the generated stylesheet, so they can be used to fine-tune individual colors.
 
 ## اسکریپت‌های سفارشی
 

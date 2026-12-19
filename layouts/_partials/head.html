@@ -31,10 +31,11 @@
   {{- $mainCss := resources.Get "css/compiled/main.css" -}}
   {{- $customCss := resources.Get "css/custom.css" -}}
   {{- $variablesCss := resources.Get "css/variables.css" | resources.ExecuteAsTemplate "css/variables.css" . -}}
+  {{- $chromaCss := partialCached "utils/hugo-compat/chroma-styles.html" . -}}
 
   {{- /* Production build */ -}}
   {{- if hugo.IsProduction }}
-    {{- $styles := slice $variablesCss $mainCss $customCss | resources.Concat "css/compiled/main.css" | minify | fingerprint }}
+    {{- $styles := slice $variablesCss $mainCss | append $chromaCss | append $customCss | resources.Concat "css/compiled/main.css" | minify | fingerprint }}
     <link rel="preload" href="{{ $styles.RelPermalink }}" as="style" integrity="{{ $styles.Data.Integrity }}" />
     <link href="{{ $styles.RelPermalink }}" rel="stylesheet" integrity="{{ $styles.Data.Integrity }}" />
 
@@ -43,6 +44,9 @@
     {{- $devStyles := resources.Get "css/styles.css" | postCSS (dict "inlineImports" true) }}
     <link href="{{ $devStyles.RelPermalink }}" rel="stylesheet" />
     <link href="{{ $variablesCss.RelPermalink }}" rel="stylesheet" />
+    {{- range $chromaCss }}
+      <link href="{{ .RelPermalink }}" rel="stylesheet" />
+    {{- end }}
     <link href="{{ $customCss.RelPermalink }}" rel="stylesheet" />
 
   {{- /* User local development */ -}}
@@ -50,6 +54,9 @@
     {{- $styles := resources.Get "css/compiled/main.css" -}}
     <link href="{{ $styles.RelPermalink }}" rel="stylesheet" />
     <link href="{{ $variablesCss.RelPermalink }}" rel="stylesheet" />
+    {{- range $chromaCss }}
+      <link href="{{ .RelPermalink }}" rel="stylesheet" />
+    {{- end }}
     <link href="{{ $customCss.RelPermalink }}" rel="stylesheet" />
   {{- end }}
 

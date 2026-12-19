@@ -17,11 +17,11 @@
 
   {{- if and $remoteProvider $remoteName -}}
     {{- $remoteEnabled := true -}}
-    {{- $remoteProviders := dict
-      "lucide" (dict "url" "https://unpkg.com/lucide-static@1/icons/%s.svg")
-      "tabler" (dict "url" "https://unpkg.com/@tabler/icons@3/icons/outline/%s.svg")
-      "simple" (dict "url" "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/%s.svg")
-    -}}
+    {{- /* Default providers, pinned to exact package versions in data/hextra/vendor.yaml. */ -}}
+    {{- $remoteProviders := dict -}}
+    {{- range $provider, $url := $siteData.hextra.vendor.icons -}}
+      {{- $remoteProviders = merge $remoteProviders (dict $provider (dict "url" $url)) -}}
+    {{- end -}}
     {{- with site.Params.icons.remote -}}
       {{- if isset . "enable" -}}
         {{- $remoteEnabled = .enable -}}
