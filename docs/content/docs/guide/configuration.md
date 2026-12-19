@@ -748,6 +748,19 @@ params:
       # allowFrame: true
 ```
 
+#### Lomen Analytics
+
+To enable [Lomen](https://lomenanalytics.com/), set `params.analytics.lomen.siteID` in `hugo.yaml`. The site ID is the `data-site-id` value in the install snippet Lomen shows when you add your site.
+
+```yaml {filename="hugo.yaml"}
+params:
+  analytics:
+    lomen:
+      siteID: "YOUR_SITE_ID"
+```
+
+The script is loaded from `https://lomenanalytics.com`, so if your site sets a Content Security Policy, allow that origin in both `script-src` and `connect-src`.
+
 ### LLMS.txt Support
 
 To enable [llms.txt](https://llmstxt.org/) output format for your site, which provides a structured text outline for [large language models](https://en.wikipedia.org/wiki/Large_language_model) and AI agents, add the `llms` output format to your site's `hugo.yaml`:

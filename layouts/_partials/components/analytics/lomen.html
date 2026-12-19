@@ -1,0 +1,13 @@
+{{- /*
+Lomen Analytics
+https://lomenanalytics.com/docs
+*/ -}}
+
+{{- with .Site.Params.analytics.lomen -}}
+
+{{- if not .siteID }}
+  {{- errorf "Missing Lomen 'siteID' configuration. See https://imfing.github.io/hextra/versions/latest/docs/guide/configuration/#lomen-analytics" -}}
+{{- end -}}
+
+<script defer src="https://lomenanalytics.com/api/public/track.js" data-site-id="{{ .siteID }}"></script>
+{{- end -}}

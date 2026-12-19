@@ -21,4 +21,9 @@
   {{ partial "components/analytics/goat-counter.html" . }}
 {{- end -}}
 
+<!-- Lomen -->
+{{- if .Site.Params.analytics.lomen -}}
+  {{ partial "components/analytics/lomen.html" . }}
+{{- end -}}
+
 {{- end }}
