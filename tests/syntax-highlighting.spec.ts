@@ -17,7 +17,7 @@ function supportsChromaStyles(): boolean {
   return major > 0 || minor >= 165;
 }
 
-function buildSite(style?: string): string {
+function buildSiteFiles(style?: string): { html: string; css: string } {
   const siteDir = mkdtempSync(join(tmpdir(), "hextra-highlight-"));
   const contentDir = join(siteDir, "content");
   const publishDir = join(siteDir, "public");
@@ -64,10 +64,15 @@ def say_hello():
     const stylesheetPath = html.match(/href="([^"]*\/css\/compiled\/main[^"]*\.css)"/)?.[1];
     expect(stylesheetPath, "Hextra should publish the main stylesheet").toBeTruthy();
 
-    return readFileSync(join(publishDir, new URL(stylesheetPath!, "https://example.org").pathname), "utf8");
+    const css = readFileSync(join(publishDir, new URL(stylesheetPath!, "https://example.org").pathname), "utf8");
+    return { html, css };
   } finally {
     rmSync(siteDir, { recursive: true, force: true });
   }
+}
+
+function buildSite(style?: string): string {
+  return buildSiteFiles(style).css;
 }
 
 test("syntax highlighting follows markup.highlight.style in light and dark mode", () => {
@@ -135,19 +140,14 @@ test("the default light style keeps low-contrast tokens at WCAG AA contrast", ()
   expect(css).toMatch(new RegExp(`\\.light \\.chroma \\.k\\{color:${GITHUB_LIGHT_KEYWORD}`));
 });
 
-test("syntax highlighting applies without JavaScript", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto("/docs/guide/syntax-highlighting/");
+test("syntax highlighting applies without JavaScript", () => {
+  const { html, css } = buildSiteFiles();
 
-  // The mode-scoped styles need the `light` class that the head script would otherwise set.
-  await expect(page.locator("html")).toHaveClass(/(^|\s)light(\s|$)/);
-  const code = page.locator(".chroma code").first();
-  const textColor = await code.evaluate((el) => getComputedStyle(el).color);
-  const tokenColors = await code.locator("span[class]:not(.line):not(.cl)").evaluateAll((els) => els.map((el) => getComputedStyle(el).color));
-  expect(tokenColors.some((color) => color !== textColor)).toBe(true);
-
-  await context.close();
+  // The styles are scoped under the `light` / `dark` class, which only the head script sets.
+  // The served HTML must carry `light` itself so they apply when the script does not run.
+  expect(html).toMatch(/<html[^>]*\sclass="?light[" >]/);
+  expect(css).toMatch(/\.light \.chroma \.k\{color:/);
+  expect(css).not.toMatch(/(?<!\.(?:light|dark) )\.chroma \.k\{color:/);
 });
 
 test("an unknown style fails the build", () => {
