@@ -82,6 +82,7 @@ module:
 markup:
   highlight:
     noClasses: false
+    style: github
   goldmark:
     renderer:
       unsafe: true

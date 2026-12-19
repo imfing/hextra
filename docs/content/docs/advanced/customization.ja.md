@@ -209,13 +209,10 @@ Tailwind CSS v4をベースにしたHextra v0.10.0以降では、`@layer theme`�
 
 ### シンタックスハイライト
 
-利用可能なシンタックスハイライトテーマの一覧は、[Chroma Styles Gallery](https://xyproto.github.io/splash/docs/all.html)で確認できます。スタイルシートは以下のコマンドで生成できます:
+The syntax highlighting theme is set with `markup.highlight.style` in the site configuration. Hextra generates the stylesheet for both light and dark mode at build time.
+See [Syntax Highlighting](../../guide/syntax-highlighting#theme) for details, and the [Chroma Styles Gallery](https://xyproto.github.io/splash/docs/all.html) for the list of available styles.
 
-```shell
-hugo gen chromastyles --style=github
-```
-
-デフォルトのシンタックスハイライトテーマをオーバーライドするには、生成されたスタイルをカスタムCSSファイルに追加します。
+Rules in `assets/css/custom.css` are loaded after the generated stylesheet, so they can be used to fine-tune individual colors.
 
 ## カスタムスクリプト
 
