@@ -18,9 +18,9 @@ A folder in a file tree.
     <span data-state="{{ $state }}" class="hx:data-[state=closed]:hidden">
       {{- partial "utils/icon" (dict "name" "folder-open" "attributes" "width=1em") -}}
     </span>
-    <span class="hx:ltr:ml-1 hx:rtl:mr-1">{{ $name }}</span>
+    <span class="hx:ms-1">{{ $name }}</span>
   </button>
-  <ul data-state="{{ $state }}" class="hx:ltr:pl-5 hx:rtl:pr-5 hx:data-[state=closed]:hidden">
+  <ul data-state="{{ $state }}" class="hx:ps-5 hx:data-[state=closed]:hidden">
     {{- .InnerDeindent -}}
   </ul>
 </li>
