@@ -217,6 +217,19 @@ copyright: "© 2024 你的文本内容"
 
 可以参考 GitHub 仓库中的示例 [`i18n/en.yaml`](https://github.com/imfing/hextra/blob/main/i18n/en.yaml) 文件。此外，可以在版权文本中使用 Markdown 格式。
 
+### 紧凑页脚
+
+默认情况下，页脚会将语言和主题切换、“Powered by Hextra”署名以及版权文本分别放在不同的块中纵向排列。
+设置 `params.footer.compact` 可以将它们放在同一行，占用的垂直空间要少得多：
+
+```yaml {filename="hugo.yaml"}
+params:
+  footer:
+    compact: true
+```
+
+[自定义页脚]({{% relref "docs/advanced/customization#自定义页脚额外部分" %}})的内容仍会显示在该行下方。
+
 ## 其他
 
 ### 网站图标
