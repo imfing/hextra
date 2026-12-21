@@ -121,6 +121,32 @@ params:
       display: hover
 ```
 
+## Theme {#theme}
+
+Hextra generates the syntax highlighting stylesheet when the site is built, using the [Chroma style](https://xyproto.github.io/splash/docs/all.html) set in `markup.highlight.style`.
+Set `noClasses` to `false` so that code blocks are styled by this stylesheet instead of inline styles:
+
+```yaml {filename="hugo.yaml"}
+markup:
+  highlight:
+    noClasses: false
+    style: github
+```
+
+Chroma styles come in light and dark variants (for example, `github` and `github-dark`, or `gruvbox` and `gruvbox-light`).
+Hextra uses the light variant in light mode and the dark variant in dark mode, whichever of the two you set.
+A style without a counterpart (for example, `dracula`) is used in its own mode only, and `github` is used in the other one.
+
+{{< callout type="info" >}}
+If `markup.highlight.style` is not set, Hextra uses `github`. Hugo's own default, `monokai`, is treated as not set; use `monokailight` to get the Monokai light and dark pair.
+Line numbers and highlighted lines always use Hextra's own colors so they stay readable with any style.
+{{< /callout >}}
+
+{{< callout type="warning" >}}
+Generating the stylesheet requires Hugo v0.165.0 or later.
+With older Hugo versions, Hextra falls back to the bundled `github` styles and ignores `markup.highlight.style`.
+{{< /callout >}}
+
 ## 対応言語
 
 対応言語の一覧については、[Chroma のドキュメント](https://github.com/alecthomas/chroma#supported-languages)を参照してください。
