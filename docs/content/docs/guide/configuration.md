@@ -158,6 +158,20 @@ sidebar:
 ---
 ```
 
+### Mobile Navigation Tree
+
+By default, every page includes the whole site tree in the mobile menu. On large sites, this can make each page much bigger.
+To include only the top-level entries and the branch of the current page, set `params.sidebar.mobile.fullTree` to `false` in the config file:
+
+```yaml {filename="hugo.yaml"}
+params:
+  sidebar:
+    mobile:
+      fullTree: false
+```
+
+Other sections are then plain links without a collapse button. The sidebar on larger screens is not affected.
+
 ### Extra Links
 
 Sidebar extra links are defined under the `menu.sidebar` section in the config file:

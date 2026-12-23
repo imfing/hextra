@@ -151,6 +151,20 @@ sidebar:
 ---
 ```
 
+### 移动端导航树
+
+默认情况下，每个页面的移动端菜单都包含整个站点的导航树。对于大型站点，这会明显增大每个页面的体积。
+如果只想包含顶层条目和当前页面所在的分支，可以在配置文件中将 `params.sidebar.mobile.fullTree` 设置为 `false`：
+
+```yaml {filename="hugo.yaml"}
+params:
+  sidebar:
+    mobile:
+      fullTree: false
+```
+
+其他部分将显示为不带折叠按钮的普通链接。大屏幕上的侧边栏不受影响。
+
 ### 额外链接
 
 侧边栏额外链接在配置文件的 `menu.sidebar` 部分定义：
