@@ -45,10 +45,12 @@
             {{- $editURL = . -}}
           {{- else -}}
             {{- with .File -}}
-              {{/* `.FileInfo.Meta.SourceRoot` is a Hugo internal field, e.g. `/path/to/repo/content/en/` */}}
-              {{- $sourceDir := replace (strings.TrimPrefix .FileInfo.Meta.BaseDir .FileInfo.Meta.SourceRoot) "\\" "/" -}}
-              {{- $sourceDir = strings.TrimPrefix "/content" $sourceDir -}}
               {{- $path := replace .Path "\\" "/" -}}
+              {{/* The content root is the file name without `.Path`, e.g. `/path/to/repo/content/en/`.
+                Hugo 0.173.0 no longer lets templates read it from `.FileInfo.Meta`. */}}
+              {{- $sourceRoot := strings.TrimSuffix $path (replace .Filename "\\" "/") -}}
+              {{- $sourceDir := strings.TrimPrefix (replace hugo.WorkingDir "\\" "/") $sourceRoot -}}
+              {{- $sourceDir = strings.TrimPrefix "/content" $sourceDir -}}
               {{- $editURL = urls.JoinPath $editURL $sourceDir $path -}}
             {{- end -}}
           {{- end -}}
