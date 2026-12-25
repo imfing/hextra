@@ -46,12 +46,13 @@
           {{- else -}}
             {{- with .File -}}
               {{- $path := replace .Path "\\" "/" -}}
-              {{/* The content root is the file name without `.Path`, e.g. `/path/to/repo/content/en/`.
-                Hugo 0.173.0 no longer lets templates read it from `.FileInfo.Meta`. */}}
-              {{- $sourceRoot := strings.TrimSuffix $path (replace .Filename "\\" "/") -}}
-              {{- $sourceDir := strings.TrimPrefix (replace hugo.WorkingDir "\\" "/") $sourceRoot -}}
-              {{- $sourceDir = strings.TrimPrefix "/content" $sourceDir -}}
-              {{- $editURL = urls.JoinPath $editURL $sourceDir $path -}}
+              {{- $filename := replace .Filename "\\" "/" -}}
+              {{- $projectDir := printf "%s/" (replace hugo.WorkingDir "\\" "/") -}}
+              {{- if strings.HasPrefix $filename $projectDir -}}
+                {{/* Files outside the project use `.Path`. */}}
+                {{- $path = strings.TrimPrefix $projectDir $filename | strings.TrimPrefix "content/" -}}
+              {{- end -}}
+              {{- $editURL = urls.JoinPath $editURL $path -}}
             {{- end -}}
           {{- end -}}
           <a class="hx:inline-block hx:rounded-sm hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50 hx:hextra-focus-visible-inset" href="{{ $editURL }}" target="_blank" rel="noreferrer">{{ $editThisPage }}</a>
