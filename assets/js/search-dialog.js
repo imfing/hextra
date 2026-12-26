@@ -271,8 +271,7 @@
         break;
       }
       case 'Escape':
-        // input[type=search] clears its value on Escape and swallows the event,
-        // so close the dialog explicitly here.
+        // Close here instead of waiting for the native "cancel" event.
         e.preventDefault();
         closeDialog();
         break;

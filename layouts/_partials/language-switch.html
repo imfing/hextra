@@ -24,10 +24,10 @@
       aria-expanded="false"
       aria-haspopup="menu"
     >
-      <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize">
+      <span class="hx:flex hx:items-center hx:gap-2 hx:capitalize">
         {{- partial "utils/icon" (dict "name" $iconName "attributes" (printf "height=%d" $iconHeight)) -}}
         {{- if not $hideLabel }}<span>{{ $currentLanguageLabel }}</span>{{ end -}}
-      </div>
+      </span>
     </button>
     <ul
       class="hextra-language-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
