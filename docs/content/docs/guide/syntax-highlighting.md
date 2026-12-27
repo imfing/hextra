@@ -58,6 +58,18 @@ go 1.20
 go 1.20
 ```
 
+Alternatively, you can use the `full_url` attribute to specify the exact link target directly without combining `base_url` and `filename`. It only takes effect together with `filename`, and takes precedence over `base_url` when both are set:
+
+````markdown {filename="Markdown"}
+```go {full_url="https://github.com/imfing/hextra/blob/main/docs/hugo.work",filename="hugo.work"}
+go 1.20
+```
+````
+
+```go {full_url="https://github.com/imfing/hextra/blob/main/docs/hugo.work",filename="hugo.work"}
+go 1.20
+```
+
 ### Line Numbers
 
 To set line numbers, set attribute `linenos` to `table` and optionally set `linenostart` to the starting line number:
