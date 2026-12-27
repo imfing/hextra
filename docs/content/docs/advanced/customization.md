@@ -209,13 +209,10 @@ Optional nested classes and selectors used within the search UI:
 
 ### Syntax Highlighting
 
-List of available syntax highlighting themes are available at [Chroma Styles Gallery](https://xyproto.github.io/splash/docs/all.html). The stylesheet can be generated using the command:
+The syntax highlighting theme is set with `markup.highlight.style` in the site configuration. Hextra generates the stylesheet for both light and dark mode at build time.
+See [Syntax Highlighting](../../guide/syntax-highlighting#theme) for details, and the [Chroma Styles Gallery](https://xyproto.github.io/splash/docs/all.html) for the list of available styles.
 
-```shell
-hugo gen chromastyles --style=github
-```
-
-To override the default syntax highlighting theme, we can add the generated styles to the custom CSS file.
+Rules in `assets/css/custom.css` are loaded after the generated stylesheet, so they can be used to fine-tune individual colors.
 
 ## Custom Scripts
 

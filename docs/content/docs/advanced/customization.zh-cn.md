@@ -209,13 +209,10 @@ Hextra 提供了 CSS 变量来自定义页面、导航栏和页脚的宽度：
 
 ### 语法高亮
 
-可用的语法高亮主题列表可在 [Chroma 样式库](https://xyproto.github.io/splash/docs/all.html) 中找到。可以使用以下命令生成样式表：
+The syntax highlighting theme is set with `markup.highlight.style` in the site configuration. Hextra generates the stylesheet for both light and dark mode at build time.
+See [Syntax Highlighting](../../guide/syntax-highlighting#theme) for details, and the [Chroma Styles Gallery](https://xyproto.github.io/splash/docs/all.html) for the list of available styles.
 
-```shell
-hugo gen chromastyles --style=github
-```
-
-要覆盖默认的语法高亮主题，可以将生成的样式添加到自定义 CSS 文件中。
+Rules in `assets/css/custom.css` are loaded after the generated stylesheet, so they can be used to fine-tune individual colors.
 
 ## 自定义脚本
 

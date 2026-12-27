@@ -1,0 +1,60 @@
+{{/* Returns a slice of CSS resources with the syntax-highlighting styles for light and dark mode.
+
+  Hugo v0.165.0 added css.ChromaStyles, which generates the stylesheet from
+  `markup.highlight.style` in the site configuration. Both stylesheets are scoped
+  under the `light` / `dark` class that Hextra sets on the root element, so rules
+  from one mode never leak into the other.
+
+  Hugo's own default style is monokai, and a template cannot tell an unset
+  `markup.highlight.style` from an explicit `monokai`. Either way Hextra uses
+  github instead, so sites that never set a style keep the GitHub look. Set
+  `monokailight` to get the Monokai light/dark pair.
+
+  Most styles (e.g. dracula, nord) have no light/dark counterpart, and
+  css.ChromaStyles fails when asked for the missing mode. Such a style is used
+  in its own mode only, and github covers the other one: Hextra's code block
+  chrome and default text color follow the page mode, so a dark style would be
+  unreadable on a light page and vice versa.
+
+  An unknown style name still fails the build with Hugo's own error, raised by
+  the unguarded call that reads the configured style.
+
+  Two colors of the light github style are below the WCAG AA 4.5:1 contrast
+  ratio on Hextra's tinted code background and are swapped for darker ones:
+  the gray of `self` and similar tokens (#6a737d, on any line) for the gray that
+  style uses for comments, and the keyword red (#cf222e, on highlighted lines).
+
+  Keep the bundled GitHub fallback so Hextra can continue supporting Hugo >= 0.146.0.
+*/}}
+{{- $styles := slice -}}
+{{- if ge (hugo.Version) "0.165.0" -}}
+  {{- $base := dict -}}
+  {{- $configured := css.ChromaStyles (dict "targetPath" "css/chroma-configured.css") -}}
+  {{- $hugoDefault := css.ChromaStyles (dict "style" "monokai" "targetPath" "css/chroma-hugo-default.css") -}}
+  {{- if eq $configured.Content $hugoDefault.Content -}}
+    {{- $base = dict "style" "github" -}}
+  {{- end -}}
+  {{- range slice "light" "dark" -}}
+    {{- $opts := merge $base (dict "mode" . "modeSelector" true "targetPath" (printf "css/chroma-%s.css" .)) -}}
+    {{- with try (css.ChromaStyles $opts) -}}
+      {{- $style := .Value -}}
+      {{- if .Err -}}
+        {{- $style = css.ChromaStyles (merge $opts (dict "style" "github")) -}}
+      {{- end -}}
+      {{- if eq $opts.mode "light" -}}
+        {{- $css := $style.Content -}}
+        {{- range $from, $to := dict "#6a737d" "#57606a" "#cf222e" "#b91c28" -}}
+          {{- $css = replace $css $from $to -}}
+        {{- end -}}
+        {{- if ne $css $style.Content -}}
+          {{- $style = $css | resources.FromString $opts.targetPath -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $styles = $styles | append $style -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $styles = slice (resources.Get "css/chroma/light.css") (resources.Get "css/chroma/dark.css") -}}
+{{- end -}}
+
+{{- return $styles -}}
