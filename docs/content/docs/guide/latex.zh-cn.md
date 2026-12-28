@@ -129,6 +129,34 @@ params:
 
 此时将从 `assets/css/katex.min.css` 加载 KaTeX CSS 文件，而非从 CDN 下载。
 
+##### KaTeX 选项
+
+使用 `options` 可为全站所有数学表达式向 `transform.ToMath` 函数传递[渲染选项][hugo-tomath-options]，包括自定义宏：
+
+```yaml {filename="hugo.yaml"}
+params:
+  math:
+    engine: katex
+    katex:
+      options:
+        strict: warn
+        macros:
+          - name: '\RR'
+            value: '\mathbb{R}'
+          - name: '\norm'
+            value: '\left\lVert #1 \right\rVert'
+```
+
+完成上述配置后，即可在任意页面中使用 `\(\norm{x} \in \RR\)`。
+
+> [!NOTE]
+>
+> - `macros` 须写成由 `name` 和 `value` 组成的列表，而不是映射。Hugo 会将配置键转换为小写，导致 `\RR` 这类宏名失效。
+> - 在 YAML 中请使用单引号，以便原样保留反斜杠。
+> - `displayMode` 始终由分隔符决定，无法覆盖。
+> - `strict` 需要 Hugo 0.147.6 或更高版本，其 `warn` 值需要 0.147.7 或更高版本。
+> - 请尽量保留 `output` 的默认值 `htmlAndMathml`。设为 `html` 会移除屏幕阅读器所依赖的 MathML。
+
 #### MathJax
 
 也可使用 [MathJax][mathjax] 渲染数学表达式：
@@ -146,3 +174,4 @@ params:
 [mathjax]: https://www.mathjax.org/
 [mhchem]: https://mhchem.github.io/MathJax-mhchem/
 [hugo-transform-tomath]: https://gohugo.io/functions/transform/tomath/
+[hugo-tomath-options]: https://gohugo.io/functions/transform/tomath/#options

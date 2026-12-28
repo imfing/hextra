@@ -133,7 +133,7 @@ Render Jupyter Notebook
 {{- with ($sourceContent | strings.Chomp) -}}
 {{- if $showPrompts -}}
 <div class="hextra-jupyter-prompt-row">
-  <div class="hextra-jupyter-prompt hextra-jupyter-prompt-in">In [{{- $promptNum -}}]:</div>
+  <div class="hextra-jupyter-prompt hextra-jupyter-prompt-in"><bdi dir="ltr">In [{{- $promptNum -}}]:</bdi></div>
   <div class="hextra-jupyter-prompt-content">
 {{- end -}}
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
@@ -162,7 +162,7 @@ Render Jupyter Notebook
 {{- if $showPrompts -}}
 <div class="hextra-jupyter-prompt-row">
   {{- if ($ps.Get "hasExecResult") -}}
-  <div class="hextra-jupyter-prompt hextra-jupyter-prompt-out">Out[{{- $promptNum -}}]:</div>
+  <div class="hextra-jupyter-prompt hextra-jupyter-prompt-out"><bdi dir="ltr">Out[{{- $promptNum -}}]:</bdi></div>
   {{- else -}}
   <div class="hextra-jupyter-prompt"></div>
   {{- end -}}

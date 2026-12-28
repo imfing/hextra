@@ -5,6 +5,14 @@
   (see layouts/_partials/utils/hugo-compat/chroma-styles.html).
 */
 
+/*
+  Code reads left to right whatever the page direction is. An explicit `dir`
+  still wins, and Mermaid sources are left alone since they become diagrams.
+*/
+:where(.hextra-code-block, .highlight, pre:not(.mermaid)):not(:where([dir])) {
+  direction: ltr;
+}
+
 .hextra-code-block {
   @apply hx:text-[.9em] hx:leading-5;
 
