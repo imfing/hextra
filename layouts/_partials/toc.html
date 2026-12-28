@@ -45,11 +45,14 @@
             {{- $editURL = . -}}
           {{- else -}}
             {{- with .File -}}
-              {{/* `.FileInfo.Meta.SourceRoot` is a Hugo internal field, e.g. `/path/to/repo/content/en/` */}}
-              {{- $sourceDir := replace (strings.TrimPrefix .FileInfo.Meta.BaseDir .FileInfo.Meta.SourceRoot) "\\" "/" -}}
-              {{- $sourceDir = strings.TrimPrefix "/content" $sourceDir -}}
               {{- $path := replace .Path "\\" "/" -}}
-              {{- $editURL = urls.JoinPath $editURL $sourceDir $path -}}
+              {{- $filename := replace .Filename "\\" "/" -}}
+              {{- $projectDir := printf "%s/" (replace hugo.WorkingDir "\\" "/") -}}
+              {{- if strings.HasPrefix $filename $projectDir -}}
+                {{/* Files outside the project use `.Path`. */}}
+                {{- $path = strings.TrimPrefix $projectDir $filename | strings.TrimPrefix "content/" -}}
+              {{- end -}}
+              {{- $editURL = urls.JoinPath $editURL $path -}}
             {{- end -}}
           {{- end -}}
           <a class="hx:inline-block hx:rounded-sm hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50 hx:hextra-focus-visible-inset" href="{{ $editURL }}" target="_blank" rel="noreferrer">{{ $editThisPage }}</a>

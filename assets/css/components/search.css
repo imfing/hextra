@@ -139,10 +139,6 @@
   --tw-ring-offset-shadow: 0 0 #0000;
 }
 
-.hextra-search-input::-webkit-search-cancel-button {
-  display: none;
-}
-
 .hextra-search-input-kbd {
   @apply hx:hidden hx:sm:inline-flex hx:items-center hx:select-none
     hx:rounded-sm hx:border hx:border-gray-200 hx:dark:border-gray-100/20
