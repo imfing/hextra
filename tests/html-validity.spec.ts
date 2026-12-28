@@ -33,6 +33,24 @@ const content: Record<string, string> = {
   "archives.md": "---\ntitle: Archives\nlayout: archives\n---\n",
   "glossary.md": "---\ntitle: Glossary\nlayout: glossary\n---\n",
   "wide.md": "---\ntitle: Wide\nlayout: wide\n---\n",
+  // The theme's icon data has aria-hidden on "terminal" and not on "warning".
+  "icons.md": `---
+title: Icons
+---
+
+{{< tabs >}}
+{{< tab name="With" icon="terminal" >}}one{{< /tab >}}
+{{< tab name="Without" icon="warning" >}}two{{< /tab >}}
+{{< /tabs >}}
+
+{{< card link="/" title="Card" icon="terminal" >}}
+
+{{< icon name="terminal" attributes="height=2em" >}}
+{{< icon name="terminal" attributes="height=3em class='aria-hidden:block'" >}}
+{{< icon name="terminal" attributes="height=4em class='x aria-hidden y'" >}}
+{{< icon name="terminal" attributes="height=5em aria-hidden=false" >}}
+{{< icon name="terminal" attributes="height=6em class='x' aria-hidden='false'" >}}
+`,
 };
 
 // Layouts whose page content is an <article>.
@@ -104,5 +122,44 @@ test.describe("generated HTML", () => {
 
     expect(input).toContain('role="combobox"');
     expect(input).toContain('type="text"');
+  });
+
+  test("404 page has a title and keeps its styles in the head", () => {
+    const html = readFileSync(join(siteDir, "public", "404.html"), "utf8");
+    const heads = html.match(/<head>[\s\S]*?<\/head>/g) ?? [];
+    const body = html.slice(html.indexOf("<body"));
+
+    expect(heads).toHaveLength(1);
+    expect(heads[0]).toMatch(/<meta charset="utf-8"/);
+    expect(heads[0]).toMatch(/<meta name="viewport" content="width=device-width, initial-scale=1.0"/);
+    expect(heads[0]).toContain("<title>404 Page not found – Test</title>");
+    expect(heads[0]).toContain("<style>");
+    expect(body).not.toContain("<style");
+  });
+
+  test("icons have at most one aria-hidden attribute", () => {
+    const html = readPage("icons");
+    const svgAfter = (marker: string) => {
+      const start = html.indexOf(marker);
+      expect(start, marker).toBeGreaterThan(-1);
+      return html.slice(start).match(/<svg[^>]*>/)?.[0] ?? "";
+    };
+    const hidden = (svg: string) => svg.match(/\saria-hidden=[^\s>]+/g);
+
+    // Tabs pass aria-hidden to every icon.
+    expect(hidden(svgAfter('id="tabs-tab-tabs-00-0"'))).toEqual([' aria-hidden="true"']);
+    expect(hidden(svgAfter('id="tabs-tab-tabs-00-1"'))).toEqual([' aria-hidden="true"']);
+
+    // Without one from the caller, the icon keeps its own.
+    expect(hidden(svgAfter("hextra-card-icon"))).toEqual([' aria-hidden="true"']);
+    expect(hidden(html.match(/<svg height=2em[^>]*>/)?.[0] ?? "")).toEqual([' aria-hidden="true"']);
+    expect(hidden(html.match(/<svg height=3em[^>]*>/)?.[0] ?? "")).toEqual([' aria-hidden="true"']);
+
+    // The words inside another attribute's value do not count.
+    expect(html.match(/<svg height=4em[^>]*>/)?.[0]).toContain(' aria-hidden="true"');
+
+    // The caller's value wins.
+    expect(hidden(html.match(/<svg height=5em[^>]*>/)?.[0] ?? "")).toEqual([" aria-hidden=false"]);
+    expect(hidden(html.match(/<svg height=6em[^>]*>/)?.[0] ?? "")).toEqual([" aria-hidden='false'"]);
   });
 });

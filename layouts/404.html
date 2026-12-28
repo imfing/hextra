@@ -1,31 +1,36 @@
 <!doctype html>
 <html class="light" lang="{{ .Site.Language.Lang | default "en" }}" dir="{{ partial "utils/hugo-compat/language-direction.html" .Site.Language | default "ltr" }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ .Title }}{{ with .Site.Title }}{{ printf " – %s" . }}{{ end }}</title>
+    <style>
+      body {
+        color: #000;
+        background: #fff;
+        margin: 0;
+      }
+
+      .hextra-error-h1 {
+        border-right: 1px solid rgba(0, 0, 0, 0.3);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          color: #fff;
+          background: #000;
+        }
+
+        .hextra-error-h1 {
+          border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+      }
+    </style>
+  </head>
   <body
     style='font-family:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"; height:100vh; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center'
   >
     <main id="content">
-      <style>
-        body {
-          color: #000;
-          background: #fff;
-          margin: 0;
-        }
-
-        .hextra-error-h1 {
-          border-right: 1px solid rgba(0, 0, 0, 0.3);
-        }
-
-        @media (prefers-color-scheme: dark) {
-          body {
-            color: #fff;
-            background: #000;
-          }
-
-          .hextra-error-h1 {
-            border-right: 1px solid rgba(255, 255, 255, 0.3);
-          }
-        }
-      </style>
       <h1
         class="hextra-error-h1"
         style='display: inline-block; margin: 0 20px 0 0; padding-right: 23px; font-size: 24px; font-weight: 500; vertical-align: top; line-height: 49px; font-feature-settings: "rlig" 1,"calt" 1,"ss01" 1,"ss06" 1 !important;'
