@@ -19,7 +19,7 @@
 
 {{- /* Set default CDN base if needed */ -}}
 {{- if $useDefaultCdn -}}
-  {{- $mermaidBase = "https://cdn.jsdelivr.net/npm/mermaid@latest/dist" -}}
+  {{- $mermaidBase = "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist" -}}
 {{- end -}}
 
 {{- $isRemoteBase := or (strings.HasPrefix $mermaidBase "http://") (strings.HasPrefix $mermaidBase "https://") -}}
