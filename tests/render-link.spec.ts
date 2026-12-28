@@ -111,3 +111,71 @@ title: Bundle
     rmSync(siteDir, { recursive: true, force: true });
   }
 });
+
+test("links inside callouts and tabs resolve against the current page", () => {
+  const siteDir = mkdtempSync(join(tmpdir(), "hextra-render-link-"));
+  const contentDir = join(siteDir, "content");
+  const publishDir = join(siteDir, "public");
+  const themesDir = join(siteDir, "themes");
+  const shortcodesDir = join(siteDir, "layouts", "_shortcodes");
+
+  mkdirSync(join(contentDir, "docs", "guide"), { recursive: true });
+  mkdirSync(shortcodesDir, { recursive: true });
+  mkdirSync(themesDir);
+  symlinkSync(process.cwd(), join(themesDir, "hextra"), "dir");
+
+  writeFileSync(
+    join(siteDir, "hugo.yaml"),
+    `title: Test
+baseURL: https://example.org/base/
+theme: hextra
+`
+  );
+  for (const page of ["_index.md", "docs/_index.md", "docs/overview.md", "docs/guide/_index.md", "docs/guide/sibling.md"]) {
+    writeFileSync(join(contentDir, page), `---\ntitle: Page\n---\n`);
+  }
+  // A site-level shortcode that calls the tabs partial without the "page" key.
+  writeFileSync(
+    join(shortcodesDir, "legacy-tabs.html"),
+    `{{- partial "shortcodes/tabs" (dict "tabs" (slice (dict "id" 0 "name" "Legacy" "content" "[Legacy](/docs/overview.md) **bold**" "selected" true)) "enableSync" false "id" .Ordinal) -}}`
+  );
+  writeFileSync(
+    join(contentDir, "docs", "guide", "current.md"),
+    `---
+title: Current
+---
+
+{{< callout >}}
+[Callout sibling](./sibling.md)
+[Callout absolute](/docs/guide/sibling.md?view=full#part)
+[Callout missing](missing.md)
+{{< /callout >}}
+
+{{< tabs >}}
+{{< tab name="A" >}}
+[Tab parent](../overview.md)
+[Tab absolute](/docs/overview.md)
+{{< /tab >}}
+{{< /tabs >}}
+
+{{< legacy-tabs >}}
+`
+  );
+
+  try {
+    execFileSync("hugo", ["--source", siteDir, "--themesDir", themesDir, "--destination", publishDir], { cwd: process.cwd(), stdio: "pipe" });
+
+    const html = readFileSync(join(publishDir, "docs", "guide", "current", "index.html"), "utf8");
+    // Relative to the current page, as in the page body.
+    expect(html).toContain('href="/base/docs/guide/sibling/">Callout sibling');
+    expect(html).toContain('href="/base/docs/overview/">Tab parent');
+    // A leading slash resolves from the content root.
+    expect(html).toContain('href="/base/docs/guide/sibling/?view=full#part">Callout absolute');
+    expect(html).toContain('href="/base/docs/overview/">Tab absolute');
+    expect(html).toContain('href="missing.md">Callout missing');
+    // The partial still renders content when no page is passed.
+    expect(html).toContain('href="/base/docs/overview/">Legacy</a> <strong>bold</strong>');
+  } finally {
+    rmSync(siteDir, { recursive: true, force: true });
+  }
+});

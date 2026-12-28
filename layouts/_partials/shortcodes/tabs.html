@@ -15,6 +15,8 @@ The `tabs` parameter is a list of dict with the following keys:
 {{- end -}}
 
 {{- $enableSync := .enableSync }}
+
+{{- /* Optional page whose context renders the tab content. Without it, the content is rendered with markdownify. */ -}}
 {{- $page := .page }}
 
 {{- /* Create group data for syncing and select the first tab if none is selected. */ -}}
@@ -43,7 +45,11 @@ The `tabs` parameter is a list of dict with the following keys:
 <div>
   {{- range $i, $item := $tabs -}}
     <div class="hextra-tabs-panel hx:rounded-sm hx:pt-6 hx:hidden hx:data-[state=selected]:block" id="tabs-panel-{{ $globalID }}-{{ $item.id }}" role="tabpanel" aria-labelledby="tabs-tab-{{ $globalID }}-{{ $item.id }}" aria-hidden="{{ if eq $i $selectedIndex }}false{{ else }}true{{ end }}"{{- if eq $i $selectedIndex }} tabindex="0" data-state="selected"{{- end }}>
-      {{- $item.content | $page.RenderString -}}
+      {{- with $page -}}
+        {{- $item.content | .RenderString (dict "markup" "markdown") -}}
+      {{- else -}}
+        {{- $item.content | markdownify -}}
+      {{- end -}}
     </div>
   {{- end -}}
 </div>
