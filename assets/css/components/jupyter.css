@@ -43,11 +43,11 @@
 }
 
 .hextra-jupyter-stream-stderr {
-  @apply hx:border-l-2 hx:border-amber-500 hx:pl-3 hx:bg-amber-50/50 hx:dark:bg-amber-950/20;
+  @apply hx:border-s-2 hx:border-amber-500 hx:ps-3 hx:bg-amber-50/50 hx:dark:bg-amber-950/20;
 }
 
 .hextra-jupyter-error {
-  @apply hx:border-l-2 hx:border-red-500 hx:pl-3 hx:bg-red-50/50 hx:dark:bg-red-950/20;
+  @apply hx:border-s-2 hx:border-red-500 hx:ps-3 hx:bg-red-50/50 hx:dark:bg-red-950/20;
 }
 
 .hextra-jupyter-html {
@@ -58,7 +58,7 @@
 
     th,
     td {
-      @apply hx:px-3 hx:py-1.5 hx:border hx:border-gray-200 hx:dark:border-neutral-700 hx:text-left;
+      @apply hx:px-3 hx:py-1.5 hx:border hx:border-gray-200 hx:dark:border-neutral-700 hx:text-start;
     }
 
     thead th {
@@ -100,7 +100,7 @@
   @apply hx:flex hx:items-start hx:mt-6 hx:first:mt-0;
 
   .hextra-jupyter-prompt {
-    @apply hx:shrink-0 hx:w-20 hx:text-right hx:pr-2 hx:font-mono hx:text-xs hx:select-none hx:pt-4 hx:leading-5 hx:text-gray-400 hx:dark:text-neutral-500;
+    @apply hx:shrink-0 hx:w-20 hx:text-end hx:pe-2 hx:font-mono hx:text-xs hx:select-none hx:pt-4 hx:leading-5 hx:text-gray-400 hx:dark:text-neutral-500;
   }
 
   .hextra-jupyter-prompt-in {
