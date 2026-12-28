@@ -127,22 +127,33 @@ params:
 
 It will load the KaTeX CSS file from `assets/css/katex.min.css` instead of downloading from CDN.
 
-##### Supply Options to `tomath` function
+##### KaTeX options
 
-Control the behaviour of the `transform.ToMath` function which handles the rendering.
+Use `options` to pass [rendering options][hugo-tomath-options] to the `transform.ToMath` function for every expression on the site, including custom macros:
 
 ```yaml {filename="hugo.yaml"}
 params:
   math:
+    engine: katex
     katex:
       options:
-        strict: "warn"
-        # Options from https://gohugo.io/functions/transform/tomath/
-
+        strict: warn
+        macros:
+          - name: '\RR'
+            value: '\mathbb{R}'
+          - name: '\norm'
+            value: '\left\lVert #1 \right\rVert'
 ```
 
-All options which are given to the `transform.ToMath` function can be used.
-See [https://gohugo.io/functions/transform/tomath/].
+With this configuration, you can write `\(\norm{x} \in \RR\)` on any page.
+
+> [!NOTE]
+>
+> - Define `macros` as a list of `name` and `value` pairs, not as a map. Hugo converts configuration keys to lowercase, which would break macro names such as `\RR`.
+> - Use single quotes in YAML so that backslashes are kept as is.
+> - `displayMode` is always set from the delimiters and cannot be overridden.
+> - `strict` requires Hugo 0.147.6 or later, and its `warn` value requires 0.147.7 or later.
+> - Keep the default `output` value, `htmlAndMathml`, where possible. Setting it to `html` removes the MathML that screen readers rely on.
 
 #### MathJax
 
@@ -161,3 +172,4 @@ params:
 [mathjax]: https://www.mathjax.org/
 [mhchem]: https://mhchem.github.io/MathJax-mhchem/
 [hugo-transform-tomath]: https://gohugo.io/functions/transform/tomath/
+[hugo-tomath-options]: https://gohugo.io/functions/transform/tomath/#options

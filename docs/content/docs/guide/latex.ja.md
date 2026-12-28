@@ -127,6 +127,34 @@ params:
 
 これにより、CDN ではなく `assets/css/katex.min.css` から KaTeX CSS ファイルが読み込まれます。
 
+##### KaTeX オプション
+
+`options` を使用すると、カスタムマクロを含む[レンダリングオプション][hugo-tomath-options]を、サイト内のすべての数式に対して `transform.ToMath` 関数へ渡せます:
+
+```yaml {filename="hugo.yaml"}
+params:
+  math:
+    engine: katex
+    katex:
+      options:
+        strict: warn
+        macros:
+          - name: '\RR'
+            value: '\mathbb{R}'
+          - name: '\norm'
+            value: '\left\lVert #1 \right\rVert'
+```
+
+この設定により、どのページでも `\(\norm{x} \in \RR\)` と記述できます。
+
+> [!NOTE]
+>
+> - `macros` はマップではなく、`name` と `value` の組のリストとして定義してください。Hugo は設定キーを小文字に変換するため、マップでは `\RR` のようなマクロ名が機能しなくなります。
+> - バックスラッシュをそのまま保持するため、YAML ではシングルクォートを使用してください。
+> - `displayMode` は常に区切り文字に基づいて設定され、上書きできません。
+> - `strict` には Hugo 0.147.6 以降、その値 `warn` には 0.147.7 以降が必要です。
+> - `output` はできるだけデフォルト値の `htmlAndMathml` のままにしてください。`html` に設定すると、スクリーンリーダーが利用する MathML が削除されます。
+
 #### MathJax
 
 代わりに [MathJax][mathjax] を使用して数式をレンダリングすることもできます:
@@ -144,3 +172,4 @@ params:
 [mathjax]: https://www.mathjax.org/
 [mhchem]: https://mhchem.github.io/MathJax-mhchem/
 [hugo-transform-tomath]: https://gohugo.io/functions/transform/tomath/
+[hugo-tomath-options]: https://gohugo.io/functions/transform/tomath/#options
