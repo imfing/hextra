@@ -1,7 +1,7 @@
 .hextra-steps {
   :where(h2, h3, h4, h5, h6):not(.no-step-marker) {
     counter-increment: step;
-    @apply hx:ltr:before:ml-[-41px] hx:rtl:before:mr-[-44px];
+    @apply hx:before:ms-[-41px];
     /* https://github.com/tailwindlabs/tailwindcss/issues/15597#issuecomment-2582673546 */
     @apply hx:before:bg-gray-100 hx:dark:before:bg-neutral-800;
     @apply hx:before:border-4 hx:before:border-white hx:dark:before:border-dark;
