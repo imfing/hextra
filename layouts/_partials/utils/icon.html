@@ -73,6 +73,10 @@
     {{- $icon = replaceRE `(<svg[^>]*?)\swidth=("[^"]*"|'[^']*'|[^\s>]+)` `$1` $icon -}}
     {{- $icon = replaceRE `(<svg[^>]*?)\sheight=("[^"]*"|'[^']*'|[^\s>]+)` `$1` $icon -}}
   {{- end -}}
+  {{- /* An attribute must not appear twice, and most icons already have aria-hidden. Skip quoted values in the check. */ -}}
+  {{- if findRE `(^|\s)aria-hidden(\s|=|$)` (replaceRE `"[^"]*"|'[^']*'` " " $attributes) -}}
+    {{- $icon = replaceRE `(<svg[^>]*?)\saria-hidden=("[^"]*"|'[^']*'|[^\s>]+)` `$1` $icon -}}
+  {{- end -}}
   {{- $icon = replaceRE "<svg" (printf "<svg %s" $attributes) $icon -}}
 {{- end -}}
 

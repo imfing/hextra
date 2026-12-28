@@ -55,6 +55,18 @@ go 1.20
 go 1.20
 ```
 
+也可以使用 `full_url` 属性直接指定完整的链接地址，无需将 `base_url` 与 `filename` 组合。该属性仅在同时设置 `filename` 时生效；若两者同时设置，`full_url` 优先于 `base_url`：
+
+````markdown {filename="Markdown"}
+```go {full_url="https://github.com/imfing/hextra/blob/main/docs/hugo.work",filename="hugo.work"}
+go 1.20
+```
+````
+
+```go {full_url="https://github.com/imfing/hextra/blob/main/docs/hugo.work",filename="hugo.work"}
+go 1.20
+```
+
 ### 行号显示
 
 设置 `linenos=table` 可启用行号，并通过 `linenostart` 指定起始行号：
