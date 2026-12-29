@@ -47,9 +47,6 @@
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         openSwitcher(switcher, 'last');
-      } else if (e.key === 'Escape' && switcher.dataset.state === 'open') {
-        e.preventDefault();
-        closeSwitcher(switcher, true);
       }
     });
   });
@@ -102,5 +99,16 @@
         closeSwitcher(switcher);
       });
     }
+  });
+
+  // Close on Escape wherever the focus is: Safari does not focus a button on click.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    languageSwitchers.forEach((switcher) => {
+      if (switcher.dataset.state === 'open') {
+        e.preventDefault();
+        closeSwitcher(switcher, true);
+      }
+    });
   });
 })();
