@@ -100,4 +100,15 @@
       });
     }
   });
+
+  // Close on Escape wherever the focus is: Safari does not focus a button on click.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    languageSwitchers.forEach((switcher) => {
+      if (switcher.dataset.state === 'open') {
+        e.preventDefault();
+        closeSwitcher(switcher, true);
+      }
+    });
+  });
 })();

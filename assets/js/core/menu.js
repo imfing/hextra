@@ -62,6 +62,8 @@ document.addEventListener('DOMContentLoaded', function () {
   // Close menu on Escape key (mobile only)
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
+    // An open menu inside the sidebar already handled this key press.
+    if (e.defaultPrevented) return;
     if (document.getElementById('hextra-search-dialog')?.open) return;
     if (mobileQuery.matches && isMenuOpen()) {
       toggleMenu();
