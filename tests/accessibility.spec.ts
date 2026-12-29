@@ -101,3 +101,22 @@ test("all English pages pass axe-core WCAG AA", async ({ page, baseURL }) => {
     `Accessibility violations found:\n\n${failures.join("\n\n")}`,
   ).toHaveLength(0);
 });
+
+for (const key of ["Enter", "ArrowDown"]) {
+  test(`Escape closes the language menu opened with ${key}`, async ({ page }) => {
+    await page.goto("/", { waitUntil: "load" });
+
+    const switcher = page.locator(".hextra-language-switcher").filter({ visible: true }).first();
+    const menu = switcher.locator("xpath=following-sibling::ul");
+
+    await switcher.focus();
+    await page.keyboard.press(key);
+    await expect(switcher).toHaveAttribute("aria-expanded", "true");
+    await expect(menu).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(switcher).toHaveAttribute("aria-expanded", "false");
+    await expect(menu).toBeHidden();
+    await expect(switcher).toBeFocused();
+  });
+}

@@ -47,6 +47,9 @@
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         openSwitcher(switcher, 'last');
+      } else if (e.key === 'Escape' && switcher.dataset.state === 'open') {
+        e.preventDefault();
+        closeSwitcher(switcher, true);
       }
     });
   });
