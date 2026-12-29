@@ -257,3 +257,101 @@ menu:
     rmSync(siteDir, { recursive: true, force: true });
   }
 });
+
+for (const fullTree of [undefined, false]) {
+  test(`mobile sidebar renders ${fullTree === false ? "only the current branch when fullTree is false" : "the full tree by default"}`, async ({ page }) => {
+    const siteDir = mkdtempSync(join(tmpdir(), "hextra-mobile-menu-"));
+    const contentDir = join(siteDir, "content");
+    const publishDir = join(siteDir, "public");
+    const themesDir = join(siteDir, "themes");
+
+    mkdirSync(join(contentDir, "docs", "guide"), { recursive: true });
+    mkdirSync(join(contentDir, "docs", "advanced"), { recursive: true });
+    mkdirSync(join(contentDir, "blog"), { recursive: true });
+    mkdirSync(themesDir);
+    symlinkSync(process.cwd(), join(themesDir, "hextra"), "dir");
+    const params = fullTree === false ? "params:\n  sidebar:\n    mobile:\n      fullTree: false\n" : "";
+    const build = (menu: string) => {
+      writeFileSync(join(siteDir, "hugo.yaml"), `title: Test\ntheme: hextra\n${params}${menu}`);
+      execFileSync("hugo", ["--source", siteDir, "--themesDir", themesDir, "--destination", publishDir], { cwd: process.cwd(), stdio: "pipe" });
+    };
+    const pages = {
+      "_index.md": "Home",
+      "docs/_index.md": "Docs",
+      "docs/guide/_index.md": "Guide",
+      "docs/guide/install.md": "Install",
+      "docs/guide/usage.md": "Usage",
+      "docs/advanced/_index.md": "Advanced",
+      "docs/advanced/deep.md": "Deep",
+      "blog/_index.md": "Blog",
+      "blog/post.md": "Post",
+    };
+    for (const [file, title] of Object.entries(pages)) {
+      const type = file.startsWith("docs/") ? "type: docs\n" : "";
+      writeFileSync(join(contentDir, file), `---\ntitle: ${title}\n${type}---\n\n## ${title} heading\n`);
+    }
+
+    try {
+      build(`menu:
+  main:
+    - name: Docs
+      pageRef: /docs
+      weight: 1
+    - name: Blog
+      pageRef: /blog
+      weight: 2
+  sidebar:
+    - name: More
+      url: "https://example.com/more"
+`);
+
+      const otherBranches = fullTree === false ? 0 : 1;
+      const lists = page.locator("aside.hextra-sidebar-container > .hextra-scrollbar > ul");
+      // The first list in the sidebar is the mobile-only main menu.
+      const mobile = lists.first();
+      const toggle = (href: string) =>
+        mobile
+          .locator(".hextra-sidebar-item")
+          .filter({ has: page.locator(`a[href="${href}"]`) })
+          .locator("button");
+
+      await page.setContent(readFileSync(join(publishDir, "docs", "guide", "install", "index.html"), "utf8"));
+
+      // Top-level entries, the current branch and its siblings are always there.
+      for (const href of ["/docs/", "/blog/", "https://example.com/more", "/docs/guide/", "/docs/advanced/", "/docs/guide/install/", "/docs/guide/usage/", "#install-heading"]) {
+        await expect(mobile.locator(`a[href="${href}"]`)).toHaveCount(1);
+      }
+      await expect(toggle("/docs/")).toHaveCount(1);
+      await expect(toggle("/docs/guide/")).toHaveCount(1);
+
+      // Other branches keep their link but lose their children and toggle.
+      await expect(mobile.locator('a[href="/docs/advanced/deep/"]')).toHaveCount(otherBranches);
+      await expect(mobile.locator('a[href="/blog/post/"]')).toHaveCount(otherBranches);
+      await expect(toggle("/docs/advanced/")).toHaveCount(otherBranches);
+      await expect(toggle("/blog/")).toHaveCount(otherBranches);
+
+      // The desktop list always has the full tree of the section.
+      const desktop = lists.nth(1);
+      await expect(desktop.locator('a[href="/docs/advanced/deep/"]')).toHaveCount(1);
+      await expect(desktop.locator("button")).toHaveCount(2);
+
+      await page.setContent(readFileSync(join(publishDir, "index.html"), "utf8"));
+      await expect(mobile.locator('a[href="/docs/"]')).toHaveCount(1);
+      await expect(mobile.locator('a[href="/blog/"]')).toHaveCount(1);
+      await expect(mobile.locator('a[href="/docs/guide/"]')).toHaveCount(otherBranches);
+      await expect(mobile.locator("button")).toHaveCount(otherBranches * 4);
+
+      // Without a page-backed menu entry, the page tree fallback is limited the same way.
+      build("");
+      await page.setContent(readFileSync(join(publishDir, "docs", "guide", "install", "index.html"), "utf8"));
+      for (const href of ["/docs/", "/blog/", "/docs/guide/usage/", "#install-heading"]) {
+        await expect(mobile.locator(`a[href="${href}"]`)).toHaveCount(1);
+      }
+      await expect(toggle("/docs/")).toHaveCount(1);
+      await expect(mobile.locator('a[href="/blog/post/"]')).toHaveCount(otherBranches);
+      await expect(toggle("/blog/")).toHaveCount(otherBranches);
+    } finally {
+      rmSync(siteDir, { recursive: true, force: true });
+    }
+  });
+}

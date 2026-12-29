@@ -71,6 +71,8 @@
   {{- $pageURL := .page.RelPermalink -}}
   {{- $level := .level -}}
   {{- $toc := .toc | default false -}}
+  {{- /* Only the mobile list sets "toc"; it can be limited to the branch of the current page. */ -}}
+  {{- $fullTree := or (not $toc) (site.Params.sidebar.mobile.fullTree | default true) -}}
   {{- $useMainMenu := and (eq $level 0) $toc -}}
   {{- $mainMenuEntries := slice -}}
 
@@ -177,12 +179,15 @@
             {{- else -}}
               {{- $active := eq (strings.TrimSuffix "/" $pageURL) (strings.TrimSuffix "/" $item.RelPermalink) -}}
               {{- $shouldOpen := or ($item.Params.sidebar.open) ($item.IsAncestor $page) $active | default true }}
+              {{- $showChildren := or $fullTree ($item.IsAncestor $page) $active }}
               <li class="{{ if $shouldOpen }}open{{ end }}">
-                {{- template "sidebar-item-link" dict "context" $item "active" $active "open" $shouldOpen "title" (index $entry "title") "link" $item.RelPermalink -}}
+                {{- template "sidebar-item-link" dict "context" (cond $showChildren $item false) "active" $active "open" $shouldOpen "title" (index $entry "title") "link" $item.RelPermalink -}}
                 {{- if and $toc $active (ne $item.Params.toc false) -}}
                   {{- template "sidebar-toc" dict "page" $item -}}
                 {{- end -}}
-                {{- template "sidebar-tree" dict "context" $item "page" $page "pageURL" $pageURL "level" (add $level 1) "toc" $toc -}}
+                {{- if $showChildren -}}
+                  {{- template "sidebar-tree" dict "context" $item "page" $page "pageURL" $pageURL "level" (add $level 1) "toc" $toc -}}
+                {{- end -}}
               </li>
             {{- end -}}
           {{- else if eq (index $entry "type") "group" -}}
@@ -222,13 +227,16 @@
           {{- else -}}
             {{- $active := eq $pageURL .RelPermalink -}}
             {{- $shouldOpen := or (.Params.sidebar.open) (.IsAncestor $page) $active | default true }}
+            {{- $showChildren := or $fullTree (.IsAncestor $page) $active }}
             <li class="{{ if $shouldOpen }}open{{ end }}">
               {{- $linkTitle := partial "utils/title" . -}}
-              {{- template "sidebar-item-link" dict "context" . "active" $active "open" $shouldOpen "title" $linkTitle "link" .RelPermalink -}}
+              {{- template "sidebar-item-link" dict "context" (cond $showChildren . false) "active" $active "open" $shouldOpen "title" $linkTitle "link" .RelPermalink -}}
               {{- if and $toc $active (ne .Params.toc false) -}}
                 {{- template "sidebar-toc" dict "page" . -}}
               {{- end -}}
-              {{- template "sidebar-tree" dict "context" . "page" $page "pageURL" $pageURL "level" (add $level 1) "toc" $toc -}}
+              {{- if $showChildren -}}
+                {{- template "sidebar-tree" dict "context" . "page" $page "pageURL" $pageURL "level" (add $level 1) "toc" $toc -}}
+              {{- end -}}
             </li>
           {{- end -}}
         {{- end -}}
@@ -239,13 +247,14 @@
           {{- range $items.ByWeight }}
             {{- $active := eq $pageURL .RelPermalink -}}
             {{- $shouldOpen := or (.Params.sidebar.open) (.IsAncestor $page) $active | default true }}
+            {{- $showChildren := or $fullTree (.IsAncestor $page) $active }}
             {{- $linkTitle := partial "utils/title" . -}}
             <li class="hx:flex hx:flex-col {{ if $shouldOpen }}open{{ end }}">
-              {{- template "sidebar-item-link" dict "context" . "active" $active "open" $shouldOpen "title" $linkTitle "link" .RelPermalink -}}
+              {{- template "sidebar-item-link" dict "context" (cond $showChildren . false) "active" $active "open" $shouldOpen "title" $linkTitle "link" .RelPermalink -}}
               {{- if and $toc $active (ne .Params.toc false) -}}
                 {{ template "sidebar-toc" dict "page" . }}
               {{- end }}
-              {{ template "sidebar-tree" dict "context" . "page" $page "pageURL" $pageURL "level" (add $level 1) "toc" $toc }}
+              {{ if $showChildren }}{{ template "sidebar-tree" dict "context" . "page" $page "pageURL" $pageURL "level" (add $level 1) "toc" $toc }}{{ end }}
             </li>
           {{- end -}}
         </ul>
