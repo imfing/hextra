@@ -73,3 +73,83 @@ This \\(\\sigma(z) = \\frac{1}{1 + e^{-z}}\\) is an inline expression.
     rmSync(siteDir, { recursive: true, force: true });
   }
 });
+
+test("KaTeX stylesheet loads on pages with math only inside callouts and tabs", () => {
+  const siteDir = mkdtempSync(join(tmpdir(), "hextra-katex-"));
+
+  try {
+    const contentDir = join(siteDir, "content");
+    const publishDir = join(siteDir, "public");
+    const themesDir = join(siteDir, "themes");
+
+    mkdirSync(contentDir);
+    mkdirSync(themesDir);
+    symlinkSync(process.cwd(), join(themesDir, "hextra"), "dir");
+
+    writeFileSync(
+      join(siteDir, "hugo.yaml"),
+      `title: Test
+baseURL: https://example.org/
+theme: hextra
+caches:
+  getresource:
+    dir: :cacheDir/hextra-katex-test
+markup:
+  goldmark:
+    extensions:
+      passthrough:
+        delimiters:
+          inline: [['\\(', '\\)']]
+        enable: true
+`
+    );
+    writeFileSync(
+      join(contentDir, "_index.md"),
+      `---
+title: Home
+---
+`
+    );
+    writeFileSync(
+      join(contentDir, "callout.md"),
+      `---
+title: Callout
+---
+
+{{< callout type="info" >}}
+Inside callout inline math: \\(a^2 + b^2 = c^2\\).
+{{< /callout >}}
+`
+    );
+    writeFileSync(
+      join(contentDir, "tabs.md"),
+      `---
+title: Tabs
+---
+
+{{< tabs >}}
+{{< tab name="Math" >}}
+Inside tab inline math: \\(a^2 + b^2 = c^2\\).
+{{< /tab >}}
+{{< /tabs >}}
+`
+    );
+
+    try {
+      execFileSync("hugo", ["--source", siteDir, "--themesDir", themesDir, "--destination", publishDir], {
+        cwd: process.cwd(),
+        stdio: "pipe",
+      });
+    } catch (error: any) {
+      throw new Error(`hugo build failed:\n${error.stderr?.toString() ?? error.message}`);
+    }
+
+    for (const page of ["callout", "tabs"]) {
+      const html = readFileSync(join(publishDir, page, "index.html"), "utf8");
+      expect(html, `${page} page should contain KaTeX output`).toContain('class="katex"');
+      expect(html, `${page} page should load the KaTeX stylesheet`).toMatch(/href="[^"]*\/katex(?:\.min)?\.[^"]+\.css"/);
+    }
+  } finally {
+    rmSync(siteDir, { recursive: true, force: true });
+  }
+});
