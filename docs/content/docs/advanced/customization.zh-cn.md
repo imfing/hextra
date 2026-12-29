@@ -231,6 +231,7 @@ layouts/_partials/custom/head-end.html
 ```
 
 添加的部分将出现在页脚的版权部分之前。
+启用[紧凑页脚]({{% relref "docs/guide/configuration#紧凑页脚" %}})后，该部分会改为出现在版权文本之后。
 您可以使用 [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) 和 [Hugo 模板语法](https://gohugo.io/templates/) 添加自己的内容。
 
 页脚部分可用的 Hugo 变量有：`.switchesVisible` 和 `.displayCopyright`。

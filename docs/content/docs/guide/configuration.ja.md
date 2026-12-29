@@ -217,6 +217,19 @@ copyright: "© 2024 ここにあなたのテキスト"
 
 参考までに、GitHub リポジトリに [`i18n/en.yaml`](https://github.com/imfing/hextra/blob/main/i18n/en.yaml) ファイルの例があります。また、著作権テキストには Markdown 形式を使用することもできます。
 
+### コンパクトなフッター
+
+デフォルトでは、フッターは言語とテーマの切り替え、「Powered by Hextra」のクレジット、著作権テキストをそれぞれ別のブロックに縦に並べて表示します。
+`params.footer.compact` を設定すると、これらを 1 行にまとめて表示し、縦方向のスペースを大幅に減らせます：
+
+```yaml {filename="hugo.yaml"}
+params:
+  footer:
+    compact: true
+```
+
+[カスタムフッター]({{% relref "docs/advanced/customization#フッターへのカスタムセクション追加" %}})の内容は、引き続きこの行の下に表示されます。
+
 ## その他
 
 ### ファビコン
