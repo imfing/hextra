@@ -231,6 +231,7 @@ layouts/_partials/custom/head-end.html
 ```
 
 بخش اضافه شده قبل از بخش کپی‌رایت در پاورقی اضافه می‌شود.
+اگر [پاورقی فشرده]({{% relref "docs/guide/configuration#پاورقی-فشرده" %}}) فعال باشد، این بخش بعد از متن کپی‌رایت قرار می‌گیرد.
 می‌توانید از [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) و [سینتکس قالب Hugo](https://gohugo.io/templates/) برای افزودن محتوای خود استفاده کنید.
 
 متغیرهای Hugo موجود در بخش پاورقی عبارتند از: `.switchesVisible` و `.displayCopyright`.

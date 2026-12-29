@@ -231,6 +231,7 @@ layouts/_partials/custom/head-end.html
 ```
 
 追加されたセクションは、フッターの著作権セクションの前に追加されます。
+[コンパクトなフッター]({{% relref "docs/guide/configuration#コンパクトなフッター" %}})を有効にしている場合は、著作権テキストの後に表示されます。
 [HTML](https://developer.mozilla.org/ja/docs/Web/HTML)と[Hugoテンプレート構文](https://gohugo.io/templates/)を使用して独自のコンテンツを追加できます。
 
 フッターセクションで利用可能なHugo変数: `.switchesVisible`と`.displayCopyright`。
