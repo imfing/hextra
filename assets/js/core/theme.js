@@ -91,14 +91,20 @@
           e.preventDefault();
           items[items.length - 1].focus();
           break;
-        case 'Escape':
-          e.preventDefault();
-          var toggler = menu.previousElementSibling;
-          toggler.dataset.state = 'closed';
-          toggler.setAttribute('aria-expanded', 'false');
-          menu.classList.add('hx:hidden');
-          toggler.focus();
-          break;
+      }
+    });
+  });
+
+  // Close on Escape wherever the focus is, such as back on the button
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    themeToggleButtons.forEach((toggler) => {
+      if (toggler.dataset.state === 'open') {
+        e.preventDefault();
+        toggler.dataset.state = 'closed';
+        toggler.setAttribute('aria-expanded', 'false');
+        toggler.nextElementSibling.classList.add('hx:hidden');
+        toggler.focus();
       }
     });
   });

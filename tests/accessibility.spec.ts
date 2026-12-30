@@ -120,3 +120,28 @@ for (const key of ["Enter", "ArrowDown"]) {
     await expect(switcher).toBeFocused();
   });
 }
+
+for (const focus of ["menu", "button"]) {
+  test(`Escape closes the theme menu while the ${focus} has focus`, async ({ page }) => {
+    await page.goto("/", { waitUntil: "load" });
+
+    const toggle = page.locator(".hextra-theme-toggle").filter({ visible: true }).first();
+    const menu = toggle.locator("xpath=following-sibling::ul");
+
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(menu.getByRole("menuitemradio").first()).toBeFocused();
+
+    if (focus === "button") {
+      await page.keyboard.press("Shift+Tab");
+      await expect(toggle).toBeFocused();
+      await expect(menu).toBeVisible();
+    }
+
+    await page.keyboard.press("Escape");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(menu).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+}
