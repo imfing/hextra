@@ -83,6 +83,6 @@
      data-speed="{{ $speed }}"
      data-autoplay="{{ $autoplay }}"
      data-loop="{{ $loop }}"
-     {{- if ne $poster "" -}}data-poster="{{ $poster | safeURL }}"{{- end -}}
-     {{- if $markerConfig -}}data-markers="{{ $markerConfig | safeJS }}"{{- end -}}>
+     {{- if ne $poster "" }} data-poster="{{ $poster | safeURL }}"{{- end -}}
+     {{- if $markerConfig }} data-markers="{{ $markerConfig | safeJS }}"{{- end -}}>
 </div>

@@ -13,6 +13,10 @@ languages:
     weight: 1
   fr:
     weight: 2
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
 outputs:
   page: [html, markdown]
   section: [html, rss, markdown]
@@ -50,6 +54,46 @@ title: Icons
 {{< icon name="terminal" attributes="height=4em class='x aria-hidden y'" >}}
 {{< icon name="terminal" attributes="height=5em aria-hidden=false" >}}
 {{< icon name="terminal" attributes="height=6em class='x' aria-hidden='false'" >}}
+`,
+  // The theme's icon data has line breaks in "github" and not in "sparkles".
+  "badges.md": `---
+title: Badges
+---
+
+plain-before {{< badge "Plain" >}} plain-after
+
+icon-before {{< badge content="Icon" icon="sparkles" >}} icon-after
+
+link-before {{< badge content="Link" link="https://example.com/" >}} link-after
+
+both-before {{< badge content="Both" link="https://example.com/" icon="sparkles" >}} both-after
+
+{{< callout >}}
+{{< badge "Start" >}} start **bold**
+
+- {{< badge content="Item" icon="sparkles" >}} item **bold**
+
+| Name | Badge |
+| ---- | ----- |
+| row  | {{< badge content="Cell" link="https://example.com/" >}} |
+| row  | {{< badge content="IconCell" icon="github" >}} |
+{{< /callout >}}
+
+{{% badge "Percent" %}} percent **bold**
+
+| Name | Badge |
+| ---- | ----- |
+| row  | {{% badge content="PercentCell" icon="github" %}} |
+`,
+  "media.md": `---
+title: Media
+---
+
+{{< asciinema file="https://example.com/a.cast" poster="npt:0:03" markers="1:One,2:Two" >}}
+
+{{< asciinema file="https://example.com/b.cast" markers="1:One" >}}
+
+{{< pdf "https://example.com/a.pdf" >}}
 `,
 };
 
@@ -135,6 +179,52 @@ test.describe("generated HTML", () => {
     expect(heads[0]).toContain("<title>404 Page not found – Test</title>");
     expect(heads[0]).toContain("<style>");
     expect(body).not.toContain("<style");
+  });
+
+  test("badges stay inside their paragraph", () => {
+    const html = readPage("badges");
+
+    for (const name of ["plain", "icon", "link", "both"]) {
+      const paragraph = html.match(new RegExp(`<p>${name}-before [\\s\\S]*? ${name}-after</p>`))?.[0] ?? "";
+
+      expect(paragraph, name).toContain('class="hextra-badge');
+      expect(paragraph, name).not.toContain("<div");
+    }
+  });
+
+  test("badges rendered before the Markdown around them stay in place", () => {
+    const html = readPage("badges");
+
+    expect(html).toMatch(/<p><span class="hextra-badge[^\n]*Start<\/span><\/span> start <strong>bold<\/strong><\/p>/);
+    expect(html).toMatch(/<li><span class="hextra-badge[^\n]*Item<\/span><\/span> item <strong>bold<\/strong><\/li>/);
+    expect(html).toMatch(/<td>row<\/td>\s*<td><a [^\n]*Cell<\/span><\/span><\/a><\/td>\s*<\/tr>/);
+    expect(html).toMatch(/<td>row<\/td>\s*<td><span class="hextra-badge[^\n]*<svg[^\n]*>IconCell<\/span><\/span><\/td>\s*<\/tr>\s*<\/tbody>/);
+    expect(html).toMatch(/<p><span class="hextra-badge[^\n]*Percent<\/span><\/span> percent <strong>bold<\/strong><\/p>/);
+    expect(html).toMatch(/<td>row<\/td>\s*<td><span class="hextra-badge[^\n]*<svg[^\n]*>PercentCell<\/span><\/span><\/td>\s*<\/tr>\s*<\/tbody>/);
+  });
+
+  for (const path of ["blog", "tags/news"]) {
+    test(`/${path} entries are h2 headings`, () => {
+      const main = readPage(path).match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
+
+      expect(main.match(/<h[2-6]\b/g)).toEqual(["<h2"]);
+      expect(main).toMatch(/<h2>\s*<a [^>]*href="[^"]*\/blog\/post\/"/);
+    });
+  }
+
+  test("asciinema attributes are separated by spaces", () => {
+    const players = readPage("media").match(/<div class="asciinema-player"[^>]*>/g) ?? [];
+
+    expect(players).toHaveLength(2);
+    expect(players[0]).toMatch(/\sdata-poster="npt:0:03"\sdata-markers="/);
+    expect(players[1]).toMatch(/\sdata-loop="false"\sdata-markers="/);
+  });
+
+  test("PDF iframe takes its full width from a class", () => {
+    const iframe = readPage("media").match(/<iframe[^>]*>/)?.[0] ?? "";
+
+    expect(iframe).toContain('class="hx:w-full"');
+    expect(iframe).not.toMatch(/\swidth=/);
   });
 
   test("icons have at most one aria-hidden attribute", () => {

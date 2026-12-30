@@ -29,10 +29,13 @@
 
 {{- $borderClass := cond (eq $border true) "hx:border" "" -}}
 {{- $badgeClass := or ($styleClass.Get $color) ($styleClass.Get "gray") -}}
-<div class="hextra-badge {{ $class }}">
-  <div class="hx:inline-flex hx:gap-1 hx:items-center hx:rounded-full hx:px-2.5 hx:leading-6 hx:text-[.65rem] {{ $borderClass }} {{ $badgeClass }}">
-    {{- with $icon -}}{{- partial "utils/icon" (dict "name" . "attributes" "height=12") -}}{{- end -}}
+{{- /* Trim every line break, also in the icon: when nested, a lone <span> line starts an HTML block, and a line break splits a list item or table row. */ -}}
+<span class="hextra-badge {{ $class }}">
+  {{- "" -}}
+  <span class="hx:inline-flex hx:gap-1 hx:items-center hx:rounded-full hx:px-2.5 hx:leading-6 hx:text-[.65rem] {{ $borderClass }} {{ $badgeClass }}">
+    {{- with $icon -}}{{- partial "utils/icon" (dict "name" . "attributes" "height=12") | replaceRE `\s*\n\s*` " " | strings.TrimSpace | safeHTML -}}{{- end -}}
     {{- $content -}}
-  </div>
-</div>
+  </span>
+  {{- "" -}}
+</span>
 {{- /* Strip trailing newline. */ -}}
